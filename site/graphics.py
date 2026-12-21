@@ -289,7 +289,7 @@ def fig_swap():
     items = (("ޘ", "u+0798", "three dots above", "was on key y", 120), ("ޠ", "u+07a0", "dot below", "was on key x", 470))
     for j, (ch, code, where, was, bx) in enumerate(items):
         g = k.g(ch)
-        gx, gy, gs = fit(k, g, bx, 150, 210, 300)
+        gx, gy, gs = fit(k, g, bx, 196, 210, 250)          # below the heading, with room for labels above and below
         b = k.bounds(g)
         cxg = gx + (b[0] + b[2]) / 2 * gs
         body.append(glyph(k, g, gx, gy, gs))
@@ -299,13 +299,13 @@ def fig_swap():
         r = max(db[2] - db[0], db[3] - db[1]) * gs / 2 + 10
         body.append(ring(cx, cy, r))
         if j == 0:   # labels above the first letter, below the second
-            body.append(leader(cx, cy - r, cxg, 126))
-            body += [label(cxg, 74, f"{ch} {code}", "middle", "lbl strong"), label(cxg, 92, where, "middle"), label(cxg, 110, was, "middle")]
+            body.append(leader(cx, cy - r, cxg, 166))
+            body += [label(cxg, 118, f"{ch} {code}", "middle", "lbl strong"), label(cxg, 136, where, "middle"), label(cxg, 154, was, "middle")]
         else:
-            body.append(leader(cx, cy + r, cxg, 482))
-            body += [label(cxg, 500, f"{ch} {code}", "middle", "lbl strong"), label(cxg, 518, where, "middle"), label(cxg, 536, was, "middle")]
-    body.append(flow(fid, "M352 312H440", both=True))
-    body.append(label(396, 298, "swapped back", "middle"))
+            body.append(leader(cx, cy + r, cxg, 472))
+            body += [label(cxg, 490, f"{ch} {code}", "middle", "lbl strong"), label(cxg, 508, where, "middle"), label(cxg, 526, was, "middle")]
+    body.append(flow(fid, "M352 326H440", both=True))
+    body.append(label(396, 312, "swapped back", "middle"))
     body.append(title_block(4, "letters on the wrong keys"))
     return svg(fid, "".join(body), "Koagannu: ޘ (three dots above) had been on key Y and ޠ (dot below) on key X; both were put back on the right characters.")
 
