@@ -291,6 +291,7 @@
     .notes { grid-template-columns: 1fr; gap: 40px; }
     .log, .log tbody, .log tr, .log td { display: block; }
     .log thead { display: none; }
+    .log caption { display: block; width: auto; }
     .log tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
     .log td { border: 0; padding: 2px 0; white-space: normal !important; }
   }
@@ -479,7 +480,7 @@
         them, and the original notice in each file is kept unchanged. This site doesn't own them, sell them, or claim them.
         They were converted only so they work on today's systems.</p>
       <table class="log" id="credits">
-        <caption>What each font says about who made it. Where the file names no one, it says so.</caption>
+        <caption>Who made each font, as its file says.</caption>
         <thead><tr><th>Original font</th><th>Made by</th><th>Original notice in the file</th></tr></thead>
         <tbody></tbody>
       </table>
@@ -601,7 +602,7 @@
 
   // ── credits ──
   $("#credits tbody").innerHTML = FONTS.map(f => `<tr>
-      <td>${esc(f.original || f.family)}<span class="now">${esc(f.family)}</span></td>
+      <td>${esc(f.original || f.family)}${f.original && same(f.original) !== same(f.family) ? `<span class="now">${esc(f.family)}</span>` : ""}</td>
       <td class="${f.maker ? "" : "none"}">${esc(f.maker || "Not stated in the font")}</td>
       <td class="${f.notice ? "" : "none"}">${esc(f.notice || "No copyright notice in the font")}</td></tr>`).join("");
 
