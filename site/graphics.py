@@ -440,6 +440,19 @@ def fig_hero():
     return f'<div class="hp on" data-family="{esc(family)}">{plate}</div>'
 
 
+# ── the site icon: ތ (the first letter of ތާނަ) from Bodukuru, paper on ink, on a faint baseline ──
+def favicon_svg(rounded=True):
+    f = Font(os.path.join(CONVERTED, "Bodukuru-Light.otf"))
+    run, _ = f.shape("ތ")
+    x, y, s = fit_box(f.run_bounds(run), 12, 12, 40, 36, "center")
+    glyphs = "".join(f'<path d="{f.d(g, x + gx * s, y - gy * s, s)}"/>' for g, gx, gy in run)
+    corner = ' rx="14"' if rounded else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+            f'<rect width="64" height="64"{corner} fill="#0a0a0a"/>'
+            f'<path d="M7 {num(y + 1)}H57" stroke="#fafafa" stroke-opacity=".3" stroke-width="1.4"/>'
+            f'<g fill="#fafafa">{glyphs}</g></svg>\n')
+
+
 FIGURES = {"keys": fig_keys, "boxes": fig_boxes, "anatomy": fig_anatomy, "swap": fig_swap,
            "built": fig_built, "clean": fig_clean, "test": fig_test, "hero": fig_hero}
 

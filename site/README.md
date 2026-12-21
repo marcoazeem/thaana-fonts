@@ -21,6 +21,9 @@ the only build step is `build.py`.
   Edit graphics.py, not the SVG in the page. `python3 build.py --assets FOLDER` also saves every
   plate and specimen as a standalone SVG (styling included) in `FOLDER/Plates` and `FOLDER/Specimens`,
   plus clear-background specimens (no paper, no grid) in `FOLDER/Specimens (transparent)`.
+- **Favicon:** ތ from Bodukuru, paper on ink with a faint baseline. build.py writes `public/favicon.svg`
+  from the font (`graphics.favicon_svg`). `favicon.png` (32 px), `apple-touch-icon.png` (180 px,
+  square) and `favicon.ico` (16/32/48) were rendered from it; render them again if it changes.
 - **Motion:** the scroll scene in index.html sets the transforms and each tour plate's drawing
   progress (`--p` lines, `--pb` boxes, `--pf` fills, `--pt` labels) from the scroll position. The
   wave is a canvas, and the hero specimen uses a CSS animation. Everything respects

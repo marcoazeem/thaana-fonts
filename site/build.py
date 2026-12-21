@@ -155,6 +155,9 @@ def main():
         text = text[:a] + svg + text[b:]
     with open(page, "w", encoding="utf-8") as out:
         out.write(text)
+    # the site icon (favicon.png, apple-touch-icon.png and favicon.ico are rendered from it: see README)
+    with open(os.path.join(PUBLIC, "favicon.svg"), "w", encoding="utf-8") as out:
+        out.write(graphics.favicon_svg())
     # every font's hero drawing, loaded after the page (the first one is in the page itself)
     plates = [{"family": fam, "svg": svg} for fam, svg in graphics.hero_plates()]
     with open(os.path.join(PUBLIC, "hero.js"), "w", encoding="utf-8") as out:
@@ -218,6 +221,12 @@ def export_assets(dest):
             out.write(standalone(svg))
         with open(os.path.join(clear, f"Specimen - {family}.svg"), "w", encoding="utf-8") as out:
             out.write(standalone(svg, clear=True))
+    icons = os.path.join(dest, "Favicon")
+    os.makedirs(icons, exist_ok=True)
+    with open(os.path.join(icons, "favicon.svg"), "w", encoding="utf-8") as out:
+        out.write(graphics.favicon_svg())
+    with open(os.path.join(icons, "favicon-square.svg"), "w", encoding="utf-8") as out:
+        out.write(graphics.favicon_svg(rounded=False))
     print(f"assets: {len(PLATE_NAMES)} plates and {sum(x.endswith('.svg') for x in os.listdir(specimens))} specimens in {dest}")
 
 
