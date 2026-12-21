@@ -700,14 +700,26 @@
     // the pinned stage: the plate for the step being read (the last one whose top has passed the
     // reading line), crossfading; it draws as the step scrolls on, done by the time the step is half gone
     stuckCheck();
-    const line = vh * (innerWidth > 860 ? .5 : .62);
+    // desktop: the plate sits beside the text, so a step takes over at mid-screen and its plate draws
+    // over about half a screen of scrolling. Phones: the plate is pinned above the text, so a step takes
+    // over as soon as its top comes into the space under the plate, and its plate is fully drawn
+    // before the text reaches the plate (it would otherwise slide under it unfinished).
+    const wide = innerWidth > 860;
+    const under = wide ? 0 : Math.max(stageEl.getBoundingClientRect().bottom, vh * .3);
+    const line = wide ? vh * .5 : Math.min(vh * .86, under + vh * .34);
+    const done = under + vh * .05;
     let cur = steps[0], i = 0;
     steps.forEach((el, k) => { if (el.getBoundingClientRect().top < line) { cur = el; i = k; } });
     const want = cur.dataset.state;
     if (want !== shown) { shown = want; shots.forEach(sh => sh.classList.toggle("on", sh.dataset.for === want)); }
     const same = i > 0 && steps[i - 1].dataset.state === want;           // a second step on the same plate
     const top = cur.getBoundingClientRect().top;
-    const p = same ? 1 : clamp((line - top + vh * .12) / (Math.min(cur.offsetHeight, vh) * .55), 0, 1);
+    // (phones, first step: its text sits right under the plate before the plate pins, so the first
+    // plate draws as the plate itself rises into place, done the moment it pins)
+    const pin = parseFloat(getComputedStyle(stageEl).top) || 0, stTop = stageEl.getBoundingClientRect().top;
+    const p = same ? 1 : wide ? clamp((line - top + vh * .12) / (Math.min(cur.offsetHeight, vh) * .55), 0, 1)
+            : i === 0 ? clamp((vh * .92 - stTop) / Math.max(1, vh * .92 - pin), 0, 1)
+            : clamp((line - top) / Math.max(1, line - done), 0, 1);
     shots.forEach(sh => { const svg = sh.querySelector("svg"); if (svg) scrub(svg, sh.dataset.for === want ? p : 1); });
     // headings: in over the last quarter of the screen
     heads.forEach(h => {
