@@ -278,7 +278,10 @@
     /* phones: the plate pinned near the top, the steps scrolling under it */
     .tour { grid-template-columns: minmax(0, 1fr); }
     .stage { grid-column: 1; top: 8svh; width: 100%; max-height: 44svh; margin: 0 auto; background: var(--paper);
-             box-shadow: 0 -8svh 0 var(--paper), 0 18px 18px -6px var(--paper); }
+             box-shadow: 0 18px 18px -6px var(--paper); }
+    /* once pinned, the strip above it is plain page, so text never shows between it and the top
+       (only then: before it's pinned that strip would cover the heading above it) */
+    .stage.stuck::before { content: ""; position: absolute; left: -20px; right: -20px; bottom: 100%; height: 8svh; background: var(--paper); }
     .steps { grid-column: 1; grid-row: 2; padding-bottom: 8vh; }
     .step, .step:first-child { min-height: 70vh; padding: 48px 0; justify-content: flex-start; }
     .notes { grid-template-columns: 1fr; gap: 40px; }
@@ -690,6 +693,7 @@
       : `translateY(${(c * -8).toFixed(2)}vh) rotateX(${(c * 16).toFixed(2)}deg) scale(${(1 + c * .22).toFixed(4)})`;
     // the pinned stage: the plate for the step being read (the last one whose top has passed the
     // reading line), crossfading; it draws as the step scrolls on, done by the time the step is half gone
+    stuckCheck();
     const line = vh * (innerWidth > 860 ? .5 : .62);
     let cur = steps[0], i = 0;
     steps.forEach((el, k) => { if (el.getBoundingClientRect().top < line) { cur = el; i = k; } });
@@ -706,6 +710,11 @@
       h.style.transform = `translateY(${((1 - q) * 28).toFixed(1)}px)`;
     });
   };
+  const stageEl = $("#stage");
+  const stuckCheck = () => {
+    const pinned = innerWidth <= 860 && stageEl.getBoundingClientRect().top <= (parseFloat(getComputedStyle(stageEl).top) || 0) + 1;
+    stageEl.classList.toggle("stuck", pinned);
+  };
   const fitStage = () => { const st = $("#stage"); st.style.top = innerWidth > 860 ? Math.max(84, (innerHeight - st.offsetHeight) / 2) + "px" : ""; };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(scene); } };
   fitStage();
@@ -717,7 +726,7 @@
     // still: no motion, but the stage still follows the steps
     const pick = () => { const line = innerHeight * .5; let want = steps[0].dataset.state;
       steps.forEach(el => { if (el.getBoundingClientRect().top < line) want = el.dataset.state; });
-      shots.forEach(sh => sh.classList.toggle("on", sh.dataset.for === want)); };
+      shots.forEach(sh => sh.classList.toggle("on", sh.dataset.for === want)); stuckCheck(); };
     addEventListener("scroll", () => requestAnimationFrame(pick), { passive: true });
     pick();
   }

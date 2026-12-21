@@ -2,7 +2,7 @@
 """Fill public/ from ../converted: the fonts to download, a web copy of each for the previews,
    one zip of all of them, and public/fonts.js (the list the page draws).
 
-    python3 build.py
+    python3 build.py [--assets FOLDER]
 
 Run it again whenever ../converted changes. Needs fontTools and brotli (for the woff2 web copies).
 To leave a font off the site, add its file name to SKIP.
@@ -162,5 +162,59 @@ def main():
     print(f"{len(fonts)} fonts, zip {data['zipKb']} KB, web copies {sum(os.path.getsize(os.path.join(WEB, w)) for w in os.listdir(WEB)) // 1024} KB")
 
 
+# ── standalone copies of the graphics (python3 build.py --assets FOLDER) ─────────────────────────────
+# The page styles its plates with its own CSS; a standalone file needs that styling inside it.
+PLATE_CSS = """
+.bp{color:#0a0a0a;background:#fafafa}
+.bp .grid{fill:none;stroke:currentColor;stroke-width:.5;opacity:.07}.bp .grid.major{opacity:.1}
+.bp .guide{stroke:currentColor;stroke-width:1;stroke-dasharray:3 5;opacity:.35}.bp .base{stroke:currentColor;stroke-width:1;opacity:.7}
+.bp .box{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:1 4;opacity:.5}
+.bp .glyph{fill:currentColor;fill-opacity:.07;stroke:currentColor;stroke-width:1.2}.bp .glyph.solid{fill-opacity:1;stroke:none}
+.bp .glyph.hero{fill-opacity:1;stroke:currentColor;stroke-width:1}.bp .glyph.ghost{fill-opacity:.9;stroke:none}
+.bp .glyph.dashed{fill:none;stroke-dasharray:3 3;opacity:.6}.bp .glyph.wire{fill:none;stroke-width:1}
+.bp .handles path{stroke:currentColor;stroke-width:.8;opacity:.4}.bp .on rect{fill:#fafafa;stroke:currentColor;stroke-width:1}.bp .off circle{fill:currentColor}
+.bp .anchor circle{fill:none;stroke:currentColor;stroke-width:1.2}.bp .anchor path{stroke:currentColor;stroke-width:1.2}
+.bp .leader{stroke:currentColor;stroke-width:.8;fill:none;opacity:.6}.bp .dot{fill:currentColor}.bp .ring{fill:none;stroke:currentColor;stroke-width:1.2}
+.bp .dim path{stroke:currentColor;stroke-width:1;fill:none}.bp .head{fill:currentColor}.bp .flow{stroke:currentColor;stroke-width:1.2;fill:none}
+.bp .sep{stroke:currentColor;stroke-width:1;opacity:.15}.bp .frame,.bp .tofu{fill:#fafafa;stroke:currentColor;stroke-width:1.2}
+.bp .hex{font:500 16px ui-monospace,Menlo,monospace;fill:currentColor;fill-opacity:.55}
+.bp .key rect{fill:#fafafa;stroke:currentColor;stroke-width:1.2}.bp .key .cap{stroke-opacity:.35}
+.bp .keych{font:500 26px ui-monospace,Menlo,monospace;fill:currentColor}.bp .stored{font:500 40px ui-monospace,Menlo,monospace;fill:currentColor}
+.bp .lbl{font:500 10.5px "General Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;fill:currentColor;fill-opacity:.55}
+.bp .lbl.strong{fill-opacity:.9}.bp .tblock rect{fill:#fafafa;stroke:currentColor;stroke-width:1}.bp .tblock path{stroke:currentColor;stroke-width:1;opacity:.35}
+"""
+PLATE_NAMES = {"keys": "Fig 1 - How the old fonts worked", "boxes": "Fig 2 - Why they stopped working",
+               "anatomy": "Fig 3 - What the conversion does", "swap": "Fig 4 - Letters on the wrong keys",
+               "built": "Fig 5 - A missing letter, built", "clean": "Fig 6 - Overlaps cleaned",
+               "test": "Fig 7 - Tested against the old font"}
+
+
+def standalone(svg):
+    """An inline plate as a file of its own: its styling inside it, on a paper background."""
+    head = svg.index(">") + 1
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n' + svg[:head] + f"<style>{PLATE_CSS}</style>"
+            + '<rect width="100%" height="100%" fill="#fafafa"/>' + svg[head:] + "\n")
+
+
+def export_assets(dest):
+    plates, specimens = os.path.join(dest, "Plates"), os.path.join(dest, "Specimens")
+    os.makedirs(plates, exist_ok=True)
+    os.makedirs(specimens, exist_ok=True)
+    for key, fn in graphics.FIGURES.items():
+        if key in PLATE_NAMES:
+            with open(os.path.join(plates, PLATE_NAMES[key] + ".svg"), "w", encoding="utf-8") as out:
+                out.write(standalone(fn()))
+    for family, svg in graphics.hero_plates():
+        with open(os.path.join(specimens, f"Specimen - {family}.svg"), "w", encoding="utf-8") as out:
+            out.write(standalone(svg))
+    print(f"assets: {len(PLATE_NAMES)} plates and {len(os.listdir(specimens))} specimens in {dest}")
+
+
 if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(description="Fill public/ from ../converted.")
+    ap.add_argument("--assets", metavar="FOLDER", help="also save the plates and specimens as standalone SVG files here")
+    args = ap.parse_args()
     main()
+    if args.assets:
+        export_assets(args.assets)

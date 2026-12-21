@@ -18,7 +18,8 @@ the only build step is `build.py`.
   - the seven tour plates, which build.py puts into index.html between `<!-- fig:NAME -->` markers;
   - the hero specimen for each font: the first is in the page, the rest go in `public/hero.js`.
 
-  Edit graphics.py, not the SVG in the page.
+  Edit graphics.py, not the SVG in the page. `python3 build.py --assets FOLDER` also saves every
+  plate and specimen as a standalone SVG (styling included) in `FOLDER/Plates` and `FOLDER/Specimens`.
 - **Motion:** the scroll scene in index.html sets the transforms and each tour plate's drawing
   progress (`--p` lines, `--pb` boxes, `--pf` fills, `--pt` labels) from the scroll position. The
   wave is a canvas, and the hero specimen uses a CSS animation. Everything respects
