@@ -19,7 +19,8 @@ the only build step is `build.py`.
   - the hero specimen for each font: the first is in the page, the rest go in `public/hero.js`.
 
   Edit graphics.py, not the SVG in the page. `python3 build.py --assets FOLDER` also saves every
-  plate and specimen as a standalone SVG (styling included) in `FOLDER/Plates` and `FOLDER/Specimens`.
+  plate and specimen as a standalone SVG (styling included) in `FOLDER/Plates` and `FOLDER/Specimens`,
+  plus clear-background specimens (no paper, no grid) in `FOLDER/Specimens (transparent)`.
 - **Motion:** the scroll scene in index.html sets the transforms and each tour plate's drawing
   progress (`--p` lines, `--pb` boxes, `--pf` fills, `--pt` labels) from the scroll position. The
   wave is a canvas, and the hero specimen uses a CSS animation. Everything respects

@@ -8,6 +8,7 @@ Run it again whenever ../converted changes. Needs fontTools and brotli (for the 
 To leave a font off the site, add its file name to SKIP.
 """
 import json
+import re
 import os
 import shutil
 import zipfile
@@ -189,11 +190,17 @@ PLATE_NAMES = {"keys": "Fig 1 - How the old fonts worked", "boxes": "Fig 2 - Why
                "test": "Fig 7 - Tested against the old font"}
 
 
-def standalone(svg):
-    """An inline plate as a file of its own: its styling inside it, on a paper background."""
+def standalone(svg, clear=False):
+    """An inline plate as a file of its own: its styling inside it, on a paper background, or with
+    clear=True on nothing at all (no paper, no grid; boxes and points hollow) for use over anything."""
     head = svg.index(">") + 1
-    return ('<?xml version="1.0" encoding="UTF-8"?>\n' + svg[:head] + f"<style>{PLATE_CSS}</style>"
-            + '<rect width="100%" height="100%" fill="#fafafa"/>' + svg[head:] + "\n")
+    if not clear:
+        return ('<?xml version="1.0" encoding="UTF-8"?>\n' + svg[:head] + f"<style>{PLATE_CSS}</style>"
+                + '<rect width="100%" height="100%" fill="#fafafa"/>' + svg[head:] + "\n")
+    body = re.sub(r'<rect width="\d+" height="\d+" fill="url\(#[\w-]+\)"/>', "", svg[head:])   # the grid
+    css = PLATE_CSS.replace(".bp{color:#0a0a0a;background:#fafafa}", ".bp{color:#0a0a0a}") + \
+        ".bp .on rect,.bp .tblock rect,.bp .frame,.bp .tofu,.bp .key rect{fill:none}"
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + svg[:head] + f"<style>{css}</style>" + body + "\n"
 
 
 def export_assets(dest):
@@ -204,9 +211,13 @@ def export_assets(dest):
         if key in PLATE_NAMES:
             with open(os.path.join(plates, PLATE_NAMES[key] + ".svg"), "w", encoding="utf-8") as out:
                 out.write(standalone(fn()))
+    clear = os.path.join(dest, "Specimens (transparent)")
+    os.makedirs(clear, exist_ok=True)
     for family, svg in graphics.hero_plates():
         with open(os.path.join(specimens, f"Specimen - {family}.svg"), "w", encoding="utf-8") as out:
             out.write(standalone(svg))
+        with open(os.path.join(clear, f"Specimen - {family}.svg"), "w", encoding="utf-8") as out:
+            out.write(standalone(svg, clear=True))
     print(f"assets: {len(PLATE_NAMES)} plates and {sum(x.endswith('.svg') for x in os.listdir(specimens))} specimens in {dest}")
 
 
