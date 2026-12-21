@@ -207,7 +207,7 @@ def export_assets(dest):
     for family, svg in graphics.hero_plates():
         with open(os.path.join(specimens, f"Specimen - {family}.svg"), "w", encoding="utf-8") as out:
             out.write(standalone(svg))
-    print(f"assets: {len(PLATE_NAMES)} plates and {len(os.listdir(specimens))} specimens in {dest}")
+    print(f"assets: {len(PLATE_NAMES)} plates and {sum(x.endswith('.svg') for x in os.listdir(specimens))} specimens in {dest}")
 
 
 if __name__ == "__main__":

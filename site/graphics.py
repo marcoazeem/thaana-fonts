@@ -394,12 +394,20 @@ def fig_hero_one(path, family, n):
     f = Font(path)
     run, total = f.shape(HERO_WORD)
     b = f.run_bounds(run)
-    x, y, s = fit_box(b, 70, 120, 660, 300, "center")
+    x, y, s = fit_box(b, 116, 120, 530, 300, "center")   # clear columns either side for the labels
     body = [label(36, 52, family, cls="lbl strong"), label(36, 70, "ތާނަ · thaana · drawn from the font file")]
     top, bot = y - b[3] * s, y - b[1] * s
-    for yy, name in ((top, f"ink top {round(b[3])}"), (y, "baseline 0"), (bot, f"ink bottom {round(b[1])}")):
-        body.append(f'<path class="{"base" if name.startswith("baseline") else "guide"}" d="M0 {num(yy)}H{W}"/>')
-        body.append(label(W - 14, yy - 7, name, "end"))
+    # the letters' top and bottom are labelled at the right end of their lines, the baseline at the
+    # left: a font whose letters end on or near the baseline would otherwise get two labels in one place
+    # (and when the bottom line runs close to the baseline, the lower line's label goes under it, so
+    # no label has a line through it)
+    close = abs(bot - y) < 16
+    body.append(f'<path class="guide" d="M0 {num(top)}H{W}"/>')
+    body.append(label(W - 14, top - 7, f"ink top {round(b[3])}", "end"))
+    body.append(f'<path class="guide" d="M0 {num(bot)}H{W}"/>')
+    body.append(label(W - 14, bot + 13 if close and bot >= y else bot - 7, f"ink bottom {round(b[1])}", "end"))
+    body.append(f'<path class="base" d="M0 {num(y)}H{W}"/>')
+    body.append(label(14, y + 13 if close and bot < y else y - 7, "baseline 0", "start"))
     body.append(run_svg(f, run, x, y, s, "glyph hero"))
     points = sum(len(f.nodes(g, 0, 0, 1)[0]) for g, _, _ in run)
     if points <= 260:   # construction points, where there are few enough to read
