@@ -105,7 +105,7 @@ def main():
         if not name.lower().endswith((".otf", ".ttf")) or name in SKIP:
             continue
         src = os.path.join(CONVERTED, name)
-        f = TTFont(src)
+        f = TTFont(src, recalcTimestamp=False)   # same input, same bytes: no noise in git
         n = f["name"]
         family = n.getDebugName(16) or n.getDebugName(1)
         style = n.getDebugName(17) or n.getDebugName(2)
@@ -134,10 +134,13 @@ def main():
                      f"  Made by: {x['maker'] or 'not stated in the font'}\n"
                      f"  Original notice: {x['notice'] or 'none in the font'}\n")
     zpath = os.path.join(DOWNLOAD, ZIP_NAME)
+    def entry(name):   # a fixed date, so the zip only changes when its contents do
+        return zipfile.ZipInfo("thaana-fonts-unicode/" + name, date_time=(2026, 12, 21, 0, 0, 0))
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("thaana-fonts-unicode/READ ME - copyright.txt", "\n".join(lines))
+        z.writestr(entry("READ ME - copyright.txt"), "\n".join(lines), zipfile.ZIP_DEFLATED)
         for x in fonts:
-            z.write(os.path.join(PUBLIC, x["file"]), "thaana-fonts-unicode/" + os.path.basename(x["file"]))
+            with open(os.path.join(PUBLIC, x["file"]), "rb") as fh:
+                z.writestr(entry(os.path.basename(x["file"])), fh.read(), zipfile.ZIP_DEFLATED)
     data = {"zip": "download/" + ZIP_NAME, "zipKb": round(os.path.getsize(zpath) / 1024), "fonts": fonts}
     with open(os.path.join(PUBLIC, "fonts.js"), "w", encoding="utf-8") as out:
         out.write("// Written by build.py from ../converted. Don't edit by hand.\n")
