@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thaana-fonts-site",
+  "compatibility_date": "2026-12-01",
+  // Static site only: everything in public/ is served as-is.
+  "assets": {
+    "directory": "public"
+  },
+  // Attaches fonts.oteltech.com on deploy; Cloudflare creates the DNS record and HTTPS.
+  "routes": [
+    { "pattern": "fonts.oteltech.com", "custom_domain": true }
+  ]
+}

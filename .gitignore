@@ -1,0 +1,11 @@
+# The original fonts are their makers' property: kept here, not committed (see REPORT.md)
+all_fonts/
+all_fonts.zip
+# tooling
+site/node_modules/
+site/.wrangler/
+__pycache__/
+.DS_Store
+
+# your full private report (local paths, notes, the legal note): never committed
+NOTES-private.md
