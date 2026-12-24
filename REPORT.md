@@ -1,17 +1,17 @@
 # Dhivehi (Thaana) fonts: what was done and why
 
-Last updated: 21 December 2026.
+Last updated: 24 December 2026.
 
 ## Summary
 
-- **21 old fonts converted** to real Unicode Thaana fonts, in `converted/`. All 21 pass every check
-  (section 4).
+- **45 old fonts converted** to real Unicode Thaana fonts, in `converted/`: 21 from `all_fonts`
+  first, then 24 more from a second folder of fonts (section 2b). All 45 pass every check (section 4).
 - **50 fonts in `all_fonts/df` were already fine.** They are real Unicode Thaana and work on macOS
   as they are.
-- **7 fonts not converted** because their own notice forbids remapping or editing. They were moved
-  to `all_fonts/forbidden`.
+- **13 fonts not converted** because their own notice forbids remapping or editing: 7 from
+  `all_fonts` (moved to `all_fonts/forbidden`) and 6 from the second folder (section 2b).
 - **2 fonts cannot be converted:** one is not a real text font, the other is a different script.
-- The converted fonts were renamed to tidy names without a suffix (section 3d).
+- The converted fonts were renamed to tidy names without a suffix (section 3f).
 - They are published for download at **https://fonts.oteltech.com** (section 6).
 - The originals have not been modified.
 
@@ -50,14 +50,15 @@ which these fonts never did.
   - ﷲ goes to U+FDF2 and the Bismillah calligraphy to ﷽ (U+FDFD).
   - The Maldives state emblem has no standard character, so it goes to the private-use character
     U+E000. You can insert it from the macOS Character Viewer.
-- The font gets a tidy new name (for example "Haleem Uivashaa" for "A_Haleem Uivashaa"; section 3d).
+- The font gets a tidy new name (for example "Haleem Uivashaa" for "A_Haleem Uivashaa"; section 3f).
 - Copyright and credit text inside the font is carried over unchanged.
 
 ### What it does not change
 
-- **Letter shapes are not redrawn**, with two exceptions. Four fonts had their overlapping
-  outlines cleaned (section 3b), and three letters that were missing were built from each font's
-  own parts (section 3c). Every other outline is byte-for-byte the original's.
+- **Letter shapes are not redrawn**, with three exceptions. Four fonts had their overlapping
+  outlines cleaned (section 3b), five letters that were missing were built from each font's own
+  parts (section 3c), and 14 fonts drawn as mirror images were flipped back (section 3d). Every
+  other outline is byte-for-byte the original's.
 - **The original files are never edited.** New files are written to `converted/`.
 - **Old documents are not converted.** Documents typed with the old fonts contain English letters
   underneath. They still need the old font, or a text conversion.
@@ -91,7 +92,27 @@ Official Unicode versions already in `df`: **MV Waheed** (`MV_Waheed.otf`, `MVWa
 Midhili** (`midhilibold.ttf`); also MV Faseyha for A_Faseyha. The two MV Waheed files carry the same
 "editing restricted" wording, but they already work and need no editing, so they were left in `df`.
 
-## 3. The 21 converted fonts (in `converted/`)
+## 2b. The second folder (added 24 December 2026)
+
+A second folder of Dhivehi fonts was scanned for old fonts that had not been converted. 26 were
+copied into `all_fonts/extra` (the folder itself was not changed) and 24 of them converted. Two
+were exact copies of others and were left out: RVS Mohd Normal (the same outlines as RVS Ahamedey)
+and a second copy of RVSCyp2.
+
+Also found, and **not converted**:
+
+| Font | Why not |
+|---|---|
+| AammuFRasmy | Notice: "Modification restricted without written permission" |
+| AammuFThedhu | Notice: "All rights reserved. Modification not allowed without written permission" |
+| A_AammuFK | Notice: "Modification restricted without written permission" |
+| A_Randhoo | Notice: "Key remapping and editing restricted" |
+| RVS AWaheed | Notice: "Key remapping and editing restricted" |
+| RVS Randhoo | A re-edit of A_Randhoo, so the same restriction applies |
+| Akurub, Mv MAG Round Hollow | The files are damaged and cannot be read |
+| Faiy, ILHAM, Waheed, avas, faseyha, utheem, Kaani | Copies of fonts already converted or held back |
+
+## 3. The 45 converted fonts (in `converted/`)
 
 Each new font is listed as the name you'll see in font menus, with its source file and what was fixed.
 
@@ -119,12 +140,27 @@ Each new font is listed as the name you'll see in font menus, with its source fi
 | Nasr (Light) | `ef/Nasr_Light.otf` | **ޘ and ޟ were missing**: built (3c). Pictures moved: ﷲ (`#`), emblem (`&`) |
 | Samee Avas Thaana | `ef/Samee_Avas_Thaana.ttf` | Bismillah (key `~`) put on ﷽. Notice: "Nexus Maldives Pvt. Ltd. 1999, 2020. All Rights Reserved": **personal use only** |
 
+The 24 from the second folder (all TrueType):
+
+| New font name | From | What was fixed |
+|---|---|---|
+| Aammu Hima Thedhu | `extra/Aahthedu.ttf` | Nothing needed. Notice: "All rights reserved" (Hassan Hameed with Hassan Shujau) |
+| Raadhavalhi | `extra/Raadha.ttf` | Nothing needed |
+| Raadhavalhi (Bold) | `extra/Radafala.ttf` | Nothing needed |
+| Akko | `extra/Akko.ttf` | **ޘ was missing**: built (3c). Bismillah (`~`) put on ﷽; a second % on `&` left out |
+| Thaana Bold | `extra/Thaana.ttf` | **ޘ was missing**: built (3c). Bismillah (`~`) put on ﷽; a second % on `&` left out. ޫ and ޭ keep the extra room the original gives them (3e) |
+| Thaana Bold 2 (Bold) | `extra/Thanabuw.ttf` | Nothing needed |
+| Novel 1 (Bold) | `extra/Athiri03.ttf` | ހ was on key `x`, and `h` held a stray caret. A credit mark (`|`) and two filler boxes (`F`, `~`) left out |
+| Novel 2 (Bold), Novel 3 (Bold), Novel 4 | `extra/Athiri02.ttf`, `Athiri01.ttf`, `Athiri.ttf` | A "© 1994 Paul R. Beam" mark on `|` left out |
+| Ahamedey, Akuru (Bold), Akuru 1, Akuru Lined (Bold), Akuru Lined 2 (Bold), Akuru Outline (Bold), Akuru Out (Black), Akuru Out 1, Cyprea (Regular, Bold, Thin), Cyprea 1, Cyprea 2, Mohd | the 14 "RVS" files | **Drawn mirrored**: every glyph flipped back (3d). Bismillah (`~`) put on ﷽, × (`x`) on × |
+
 ### 3a. How the wrong keys were found
 
 Every font was checked letter by letter against the standard font Faruma. The most error-prone
 letters are the 14 that differ from another letter only by their dots (ޘ ޙ ޚ ޛ ޜ ޝ ޞ ޟ ޠ ޡ ޢ ޣ ޤ ޥ).
 Those were enlarged and checked for where their dots sit (above or below, one or three). In 8 of
-the 21 fonts, the original designer had put some of these letters on each other's keys. A plain
+the first 21 fonts, the original designer had put some of these letters on each other's keys; in
+the second folder, one font (Novel 1) had ހ on the wrong key. A plain
 conversion would carry those mistakes into the new font, so each one is corrected with a fix that
 sends the right letter to the right character. The final check is in section 4.
 
@@ -150,19 +186,55 @@ differs by more than 1.7%.
 
 ### 3c. Letters that were missing and were built
 
-In two fonts, a letter did not exist at all: its key held a duplicate of another letter.
+In four fonts, a letter did not exist at all: its key held a duplicate of another letter.
 
 | Font | Missing letter | How it was built |
 |---|---|---|
 | Nasr | ޘ (key `X` held a plain ތ) | Nasr's own ތ + Nasr's own three dots (from ޝ), placed where Nasr's ޡ has its dot |
 | Nasr | ޟ (key `M` held a second ޞ) | Nasr's own ސ + Nasr's own dot (from ޞ), placed above, where Faiy and Athu (same style) put it |
 | A_Haleem Thangi | ޚ (key `K` held a second ޙ) | Thangi's own ހ + Thangi's own dot (from ޙ), placed above, where sister font Thiki puts it |
+| Akko | ޘ (key `X` held a plain ތ) | Akko's own ތ + Akko's own three dots (from ޝ), placed where Akko's ޡ has its dot |
+| Thaana Bold | ޘ (key `X` held a plain ތ) | The same, from Thaana Bold's own shapes |
 
-No new drawing was made: only the font's own shapes were reused. These three are the only letters
-in the whole set that did not exist in the original. Each of these two fonts also says so in its
+No new drawing was made: only the font's own shapes were reused. These five are the only letters
+in the whole set that did not exist in the original. In the TrueType fonts (Akko, Thaana Bold) the
+built letter has no hinting of its own; the other letters keep theirs. Each of these fonts also says so in its
 description field.
 
-### 3d. The new names
+### 3d. Fonts that were drawn mirrored
+
+The 14 fonts whose names begin "RVS" draw every glyph as its mirror image: letters, vowel signs,
+digits and punctuation. They were made for programs that could only run text left to right. You
+typed the letters in order, the line came out as a mirror image, and the page was printed flipped
+(for example on film), which made it read right to left.
+
+Measured in the files: each letter sits inside its own width, but each vowel sign hangs to the
+*left* of its starting point (Akuru 1's abafili from −761 to −299 units), over the letter before it
+in a left-to-right line. Normal fonts draw it to the right (Akko's from 244 to 604).
+
+So each glyph is flipped left to right within its own width (`mirror_glyphs` in `convert_all.py`).
+The letters then read the right way round, and the vowel signs land over their letter the same way
+as in every other font, so the normal conversion works from there. Each of these fonts says in its
+description field that it was flipped.
+
+The flip keeps every point and every width: checked point by point against the original, flipped
+(section 4). Two things do not carry over:
+- **Hinting.** 8 of the 14 originals had TrueType hinting (instructions that adjust letters at
+  small sizes on Windows). Hints refer to points by number and direction, which the flip changes,
+  so they would distort the letters; they are left out. macOS ignores hinting, and Windows draws
+  unhinted fonts smoothly.
+- **One stray point.** Cyprea 2's ޓ has a contour made of a single point, which draws nothing. It is
+  dropped.
+
+### 3e. Extra room after two vowel signs (Thaana Bold)
+
+In Thaana Bold, ޫ and ޭ have a small width of their own (205 and 164 units of 2048). That adds a
+little room after the letter, so the wide sign doesn't touch the next letter. The converter normally
+refuses a font whose vowel signs have width. For this font it is allowed (`wide_fili` in
+`convert_all.py`): the vowel signs get zero width like every other, and the extra room is added to
+the letter before them, as for the other fonts' smaller extra spacing (section 1).
+
+### 3f. The new names
 
 The converted fonts were renamed so the names read cleanly:
 - **The `A_` prefix is dropped.** It marked the old English-key ("accent") layout, which these fonts no
@@ -172,9 +244,14 @@ The converted fonts were renamed so the names read cleanly:
   turned them into Regular.
 - **No suffix.** At first each name ended in "Unicode" so old and new could be installed side by
   side; the final names have none.
+- **Second folder:** "RVS" (it marked the mirrored fonts) and "PRB" are dropped, so "RVS Akuru PRB"
+  became Akuru. The four "Novel" fonts are numbered from the files' own names (Novel01 to Novel04),
+  and the two "Thaana" fonts are Thaana Bold (from "Thaana - BOLD") and Thaana Bold 2 (from "Thaana -
+  Bold"). The Thin and Black styles get the right weights.
 
-Without the suffix, six fonts now have exactly their original's name: Athu Casual, Avas Thaana,
-Bodukuru, Faiy (Light), Nasr and Samee Avas Thaana. If the old version of one of these is installed,
+Without the suffix, seven fonts now have their original's name: Athu Casual, Avas Thaana,
+Bodukuru, Faiy (Light), Nasr, Samee Avas Thaana, and Akko (the original is "AKKO"; menus usually
+match names regardless of capitals). If the old version of one of these is installed,
 it should be removed first. Otherwise there are two fonts with one name, and documents typed with the
 old version may switch to the new one, which has no English letters. The website's install section
 says so.
@@ -185,7 +262,7 @@ Thaana conversion of the legacy font 'A_Haleem Uivashaa'". The names are set in 
 
 ## 4. Checks run on every converted font
 
-All 21 pass all of these:
+All 45 pass all of these:
 
 1. Glyph count unchanged, and every letter on the right Thaana character, including the fixes in
    section 3.
@@ -194,8 +271,11 @@ All 21 pass all of these:
 4. The font declares Thaana support, and the copyright text is unchanged.
 5. Every outline is byte-for-byte identical to the original, except:
    - the four cleaned fonts, which were checked by rendering instead (3b);
-   - the three built letters (3c).
+   - the five built letters (3c);
+   - the 14 mirrored fonts: every point is the original's, flipped, and every width is the same
+     (one stray point that draws nothing is dropped, 3d).
 6. Every letter's width is unchanged.
+   Converting twice gives byte-identical files.
 7. **HarfBuzz** (the engine used by Chrome, Firefox and Android): all 418 letter and vowel-sign
    pairs are laid out right to left, with the vowel sign exactly where the original put it.
    Error: 0 units.
@@ -203,13 +283,14 @@ All 21 pass all of these:
    - every character is drawn by the font itself, with 0 from a fallback font;
    - all 418 vowel signs are at the original position;
    - every test line is exactly as wide as in the original font.
-9. **Final visual check**: the 14 dotted letters of all 21 fonts, looked up by their real Thaana
-   characters, compared with Faruma. Every dot is on the correct side.
+9. **Final visual check**: the 14 dotted letters of all 45 fonts, looked up by their real Thaana
+   characters, compared with Faruma. Every dot is on the correct side. For the mirrored fonts, the
+   word ދިވެހި ބަސް typed in the original and flipped is exactly the same as in the converted font.
 
 ## 5. Re-running the conversion
 
 ```
-python3 convert_all.py                       # all 21 fonts into converted/
+python3 convert_all.py                       # all 45 fonts into converted/
 python3 convert_all.py --only Nasr Thangi    # just some of them
 python3 thaana_unicode.py FONT... [-o OUT] [--map KEY=HEX|KEY=none ...] [--fix-outlines]
 ```
@@ -218,12 +299,14 @@ They need the Python `fontTools` package, and the outline clean-up also needs `s
 - `--map KEY=HEX` moves the glyph on a key to a character, for example `--map B=079F`.
 - `--map KEY=none` leaves a spare key out.
 - `--fix-outlines` cleans overlapping outlines. It works on .otf (CFF) fonts only.
+- Mirroring (`mirror=True`) and building a missing letter (`build=[...]`) are per-font settings in
+  `convert_all.py`. Both write a patched copy first; `--keep-patched DIR` keeps it for checking.
 
 The converter refuses to touch a font that already contains Thaana.
 
 ## 6. The download website: https://fonts.oteltech.com
 
-A one-page site to download the 21 converted fonts. It's published at **https://fonts.oteltech.com**
+A one-page site to download the converted fonts (45 since 24 December 2026). It's published at **https://fonts.oteltech.com**
 (first deployed 21 December 2026). The source is `site/`.
 
 **Look:** the Fellowty site's style:
@@ -237,7 +320,7 @@ grid, by `site/graphics.py`. The motion:
 - **Hero specimen:** the word ތާނަ ("Thaana") in one font, with its letter top, baseline, bottom
   and width marked. The outline traces itself, fills, then shows its construction points. Every few
   seconds it moves to the next font, in step with the tester; a click moves it on. The first drawing
-  is in the page; the other 20 load from `hero.js`.
+  is in the page; the others load from `hero.js`.
 - **Tester box:** what you type, in the font shown, sized from the font's own measurements so tall
   or wide fonts fit (Bodukuru, Faiy, Haleem SH, Nasr and Samee used to spill out). Dashed guides for
   the letters' top, baseline and bottom glide to each font's values.
@@ -260,22 +343,23 @@ grid, by `site/graphics.py`. The motion:
 - **Reduced motion:** for visitors who have turned motion off, everything stays still and fully
   drawn.
 
-The seven plates in the tour:
+The eight plates in the tour:
 1. the key, the text and the letter, before and now;
 2. the old font today as empty boxes;
 3. one letter and its fili (Athu Casual);
 4. swapped keys (Koagannu);
 5. a missing letter built (Nasr);
-6. overlaps cleaned (Haleem Uivashaa);
-7. old and new Lakudi measured: 1958 units each, 0 apart.
+6. drawn back to front: Akuru typed in the original (a mirror image) and converted;
+7. overlaps cleaned (Haleem Uivashaa);
+8. old and new Lakudi measured: 1958 units each, 0 apart.
 
 **What's on it:**
 - **Each font as a row:** its name, its original name where that differs ("Was A_Haleem Uivashaa"),
   the fixes made, a live preview and a download link.
 - **The type tester and the hero specimen,** described above.
-- **Download all:** a 0.5 MB zip with every font and a copyright note.
+- **Download all:** a 0.9 MB zip with every font and a copyright note.
 - **Why they were converted:** taken from this report.
-- **How to install** on Mac and Windows, including the note about the six fonts that share their
+- **How to install** on Mac and Windows, including the note about the seven fonts that share their
   original's name.
 - **Copyright and credits:** every original font, what its file says about who made it, and its
   original notice word for word. It also says:

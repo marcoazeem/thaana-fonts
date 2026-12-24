@@ -24,7 +24,10 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.boundsPen import ControlBoundsPen
 from fontTools.pens.pointInsidePen import PointInsidePen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.pens.reverseContourPen import ReverseContourPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -60,6 +63,31 @@ NAMES = {
     "et/A_Lakudi.otf": ("Lakudi", "Regular"),
     "et/A_Lakudi_College.otf": ("Lakudi College", "Regular"),
     "et/faseyha.otf": ("Faseyha", "Regular"),
+    # from the second folder of fonts (all_fonts/extra), 24 Dec 2026. "RVS" (mirrored) and "PRB" dropped from names.
+    "extra/Aahthedu.ttf": ("Aammu Hima Thedhu", "Regular"),
+    "extra/Raadha.ttf": ("Raadhavalhi", "Regular"),
+    "extra/Radafala.ttf": ("Raadhavalhi", "Bold"),          # "A_Raadhavalhi B", the bold of the same design
+    "extra/Akko.ttf": ("Akko", "Regular"),
+    "extra/Thaana.ttf": ("Thaana Bold", "Regular"),         # "Thaana - BOLD": a revision of Akko
+    "extra/Thanabuw.ttf": ("Thaana Bold 2", "Bold"),        # "Thaana - Bold"
+    "extra/Athiri03.ttf": ("Novel 1", "Bold"),
+    "extra/Athiri02.ttf": ("Novel 2", "Bold"),
+    "extra/Athiri01.ttf": ("Novel 3", "Bold"),
+    "extra/Athiri.ttf": ("Novel 4", "Regular"),
+    "extra/AHMED2RV.ttf": ("Ahamedey", "Regular"),          # same outlines as "RVS Mohd" Normal (not kept)
+    "extra/AKURH2RV.ttf": ("Akuru", "Bold"),
+    "extra/Akurm2rv.ttf": ("Akuru Lined", "Bold"),
+    "extra/Akurl2rv.ttf": ("Akuru Lined 2", "Bold"),
+    "extra/Akuro2rv.ttf": ("Akuru Outline", "Bold"),
+    "extra/RVS Akuru.TTF": ("Akuru 1", "Regular"),
+    "extra/RVSAOBL0.TTF": ("Akuru Out", "Black"),
+    "extra/rvsao___.TTF": ("Akuru Out 1", "Regular"),
+    "extra/CYPRE2RV.TTF": ("Cyprea", "Regular"),
+    "extra/CYPR2BRV.ttf": ("Cyprea", "Bold"),
+    "extra/Cypr2trv.ttf": ("Cyprea", "Thin"),
+    "extra/RVSCYP10.TTF": ("Cyprea 1", "Regular"),
+    "extra/RVSCYP20.TTF": ("Cyprea 2", "Regular"),          # same outlines as "RVS Cyp1" (not kept)
+    "extra/RVSMOHD0.TTF": ("Mohd", "Regular"),
 }
 
 FONTS = [
@@ -120,6 +148,43 @@ FONTS = [
     dict(file="et/A_Lakudi.otf"),
     dict(file="et/A_Lakudi_College.otf", fix_outlines=True),
     dict(file="et/faseyha.otf"),     # A_Faseyha
+    # ---- from the second folder of fonts (all_fonts/extra), added 24 Dec 2026 -----------------------
+    dict(file="extra/Aahthedu.ttf"),
+    dict(file="extra/Raadha.ttf"),
+    dict(file="extra/Radafala.ttf"),
+    dict(file="extra/Akko.ttf",
+         maps=["~=FDFD",             # Bismillah calligraphy -> ﷽
+               "&=none"],            # & held a second %
+         build=[dict(spare="X", letter="ޘ", base="t", dots_from="C", place=("same_font", "Z"))]),   # ޘ was missing (X held a plain ތ), as in Nasr
+    dict(file="extra/Thaana.ttf",
+         wide_fili=.11,              # ޫ and ޭ carry 205 and 164 units of room after their letter, on purpose
+         maps=["~=FDFD", "&=none"],
+         build=[dict(spare="X", letter="ޘ", base="t", dots_from="C", place=("same_font", "Z"))]),
+    dict(file="extra/Thanabuw.ttf"),
+    dict(file="extra/Athiri03.ttf",
+         maps=["x=0780",             # ހ is on x ...
+               "h=none",             # ... h holds a stray caret
+               "|=none",             # a credit mark: "Designed and Produced by Hassan Latheef Ahmed"
+               "F=none",             # a filler box, not ﷲ
+               "~=none"]),           # a filler box
+    dict(file="extra/Athiri02.ttf", maps=["|=none"]),   # | holds a mark: "(c) 1994 Paul R. Beam"
+    dict(file="extra/Athiri01.ttf", maps=["|=none"]),
+    dict(file="extra/Athiri.ttf", maps=["|=none"]),
+    # the RVS fonts: drawn mirrored; flipped back. ~ held a (mirrored) Bismillah, x a multiplication sign
+    dict(file="extra/AHMED2RV.ttf", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    dict(file="extra/AKURH2RV.ttf", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    dict(file="extra/Akurm2rv.ttf", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    dict(file="extra/Akurl2rv.ttf", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    dict(file="extra/Akuro2rv.ttf", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    dict(file="extra/RVS Akuru.TTF", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    dict(file="extra/RVSAOBL0.TTF", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    dict(file="extra/rvsao___.TTF", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    dict(file="extra/CYPRE2RV.TTF", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    dict(file="extra/CYPR2BRV.ttf", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    dict(file="extra/Cypr2trv.ttf", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    dict(file="extra/RVSCYP10.TTF", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    dict(file="extra/RVSCYP20.TTF", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    dict(file="extra/RVSMOHD0.TTF", mirror=True, maps=["~=FDFD", "x=00D7"]),
 ]
 
 
@@ -140,7 +205,7 @@ def _contours(font, glyph):
 
 
 def _cbox(contour):
-    pts = [p for _, args in contour for p in args]
+    pts = [p for _, args in contour for p in args if p is not None]
     return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
 
 
@@ -168,7 +233,7 @@ def _shapes(font, glyph):
     cs = sorted(_contours(font, glyph), key=lambda c: -_area(_cbox(c)))
     root = list(range(len(cs)))
     for i, c in enumerate(cs):
-        pt = next(args[-1] for _, args in c if args)
+        pt = next(p for _, args in c for p in args if p is not None)
         holders = [j for j in range(i) if _area(_cbox(cs[j])) > _area(_cbox(c)) and _inside(pt, cs[j])]
         if holders:
             root[i] = root[min(holders, key=lambda j: _area(_cbox(cs[j])))]
@@ -200,8 +265,6 @@ def _relative_dot_place(font, glyph):
 
 def build_letter(font, spare, base, dots_from, place):
     """Replace the outline of glyph `spare` with glyph `base` plus the dots of glyph `dots_from`."""
-    if "CFF " not in font:
-        raise SystemExit("building a letter is only implemented for CFF (.otf) fonts")
     body, _ = _body_and_dots(font, base)
     _, dots = _body_and_dots(font, dots_from)
     if not dots:
@@ -221,11 +284,21 @@ def build_letter(font, spare, base, dots_from, place):
         ry = sum(r[1] for r in rel) / len(rel)
         cx, cy = body[0] + rx * (body[2] - body[0]), body[1] + ry * (body[3] - body[1])
     dx, dy = cx - _center(dbox)[0], cy - _center(dbox)[1]
-    new = _contours(font, base) + [[(op, tuple((x + dx, y + dy) for x, y in args)) for op, args in c]
+    new = _contours(font, base) + [[(op, tuple(None if p is None else (p[0] + dx, p[1] + dy) for p in args)) for op, args in c]
                                    for d in dots for c in d["contours"]]
+    adv = font["hmtx"][base][0]
+    if "glyf" in font:                          # TrueType: quadratic contours, bounds set by hand
+        pen = TTGlyphPen(None)
+        for c in new:
+            for op, args in c:
+                getattr(pen, op)(*args)
+        g = pen.glyph()
+        font["glyf"][spare] = g
+        g.recalcBounds(font["glyf"])
+        font["hmtx"][spare] = (adv, getattr(g, "xMin", 0))
+        return
     cs = font["CFF "].cff.topDictIndex[0].CharStrings
     private = cs[spare].private
-    adv = font["hmtx"][base][0]
     nominal, default = getattr(private, "nominalWidthX", 0), getattr(private, "defaultWidthX", 0)
     pen = T2CharStringPen(None if adv == default else adv - nominal, font.getGlyphSet())
     for c in new:
@@ -235,6 +308,33 @@ def build_letter(font, spare, base, dots_from, place):
     bp = ControlBoundsPen(font.getGlyphSet())
     font.getGlyphSet()[spare].draw(bp)
     font["hmtx"][spare] = (adv, int(round(bp.bounds[0])) if bp.bounds else 0)
+
+
+def mirror_glyphs(font):
+    """Flip every glyph left to right within its own advance. The "RVS" fonts were drawn mirrored, for
+    programs that could only run text left to right (type, then print the page flipped). Flipped back,
+    each letter is its normal shape, and a zero-width fili that hung to the left of its origin (over the
+    letter before it, left to right) sits over its letter the way every other font draws it."""
+    if "glyf" not in font:
+        raise SystemExit("mirroring is only implemented for TrueType fonts")
+    gs, glyf, hm = font.getGlyphSet(), font["glyf"], font["hmtx"]
+    flipped = {}
+    for name in font.getGlyphOrder():
+        rec = DecomposingRecordingPen(gs)
+        gs[name].draw(rec)
+        if not rec.value:
+            continue
+        pen = TTGlyphPen(None)
+        rec.replay(ReverseContourPen(TransformPen(pen, (-1, 0, 0, 1, hm[name][0], 0))))   # keep outer contours clockwise
+        flipped[name] = pen.glyph()
+    for name, g in flipped.items():
+        glyf[name] = g
+        g.recalcBounds(glyf)
+        hm[name] = (hm[name][0], g.xMin)
+    boxes = [(g.xMin, g.yMin, g.xMax, g.yMax) for g in flipped.values() if g.numberOfContours]
+    head = font["head"]
+    head.xMin, head.yMin = min(b[0] for b in boxes), min(b[1] for b in boxes)
+    head.xMax, head.yMax = max(b[2] for b in boxes), max(b[3] for b in boxes)
 
 
 # ---- run -------------------------------------------------------------------------------------------
@@ -249,19 +349,24 @@ def main():
             if args.only and not any(o.lower() in spec["file"].lower() for o in args.only):
                 continue
             src = os.path.join(SRC, spec["file"])
-            if spec.get("build"):
-                font = TTFont(src)
-                for b in spec["build"]:
+            if spec.get("build") or spec.get("mirror"):
+                font = TTFont(src, recalcBBoxes=False)   # keep the other glyphs' stored bounds as they are
+                if spec.get("mirror"):
+                    mirror_glyphs(font)
+                for b in spec.get("build", []):
                     build_letter(font, b["spare"], b["base"], b["dots_from"], b["place"])
                 patched_dir = args.keep_patched or tmp
                 os.makedirs(patched_dir, exist_ok=True)
                 src = os.path.join(patched_dir, os.path.basename(src))
+                font.recalcTimestamp = False          # same input, same file
                 font.save(src)
             family, style = NAMES[spec["file"]]
             built = [f"U+{ord(b['letter']):04X}" for b in spec.get("build", [])]  # name fields must stay ASCII
             notes = [f"Missing from the original, built from the font's own letters and dots: {', '.join(built)}."] if built else []
+            if spec.get("mirror"):
+                notes.append("The original was drawn mirrored (for left-to-right programs); every glyph is flipped back.")
             r = tu.convert(src, args.out, "auto", "Unicode", spec.get("maps", []), spec.get("fix_outlines", False),
-                           family=family, style=style, notes=notes)
+                           family=family, style=style, notes=notes, wide_fili=spec.get("wide_fili", 0.0))
             print(f"{spec['file']}  ->  {os.path.relpath(r['output'], HERE)}")
             print(f"   {r['layout']} layout, {len(r['thaana'])} Thaana characters"
                   + (f", missing {' '.join(r['missing_thaana'])}" if r["missing_thaana"] else "")

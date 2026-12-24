@@ -42,6 +42,7 @@ import unicodedata
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
+from fontTools.misc.timeTools import timestampFromString
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 
@@ -204,7 +205,8 @@ def set_names(font, family, style, ps_name, version, description):
     name.names = [n for n in name.names if n.nameID not in values and n.nameID not in (16, 17, 18, 21, 22)]
     for name_id, text in values.items():
         name.setName(text, name_id, 3, 1, 0x409)
-        name.setName(text, name_id, 1, 0, 0)
+        # the old Mac records are Mac Roman: drop what it can't hold (some fonts carry stray symbols)
+        name.setName(text.encode("mac_roman", "ignore").decode("mac_roman"), name_id, 1, 0, 0)
     if "CFF " in font:
         cff = font["CFF "].cff
         cff.fontNames[0] = ps_name
@@ -214,7 +216,7 @@ def set_names(font, family, style, ps_name, version, description):
 
 
 def convert(src, out_dir, layout_name="auto", suffix="Unicode", extra_maps=(), fix_outlines=False, family=None,
-            style=None, notes=()):
+            style=None, notes=(), wide_fili=0.0):
     font = TTFont(src)
     if "glyf" in font:
         # Keep the stored glyph bounds and side bearings byte-for-byte. Several of these fonts have
@@ -251,7 +253,9 @@ def convert(src, out_dir, layout_name="auto", suffix="Unicode", extra_maps=(), f
         if g is None or empty(g):
             report["missing_keys"].append(f"{key} (U+{cp:04X})")
             continue
-        if not narrow(key):
+        # (wide_fili: a share of the em a fili may still be given as extra room after its letter, for
+        # fonts that do that on purpose; the room is kept, see the mark feature below)
+        if not narrow(key) and not (wide_fili and 0 <= hmtx[g][0] <= font["head"].unitsPerEm * wide_fili):
             die(f"fili key '{key}' has a real advance width ({hmtx[g][0]}); this font is not built the usual way")
         new_cmap[cp] = g
         marks[g] = hmtx[g][0]
@@ -386,8 +390,9 @@ def convert(src, out_dir, layout_name="auto", suffix="Unicode", extra_maps=(), f
     family = family or f"{old_family} {suffix}"
     style = style or ("Bold" if font["head"].macStyle & 1 else "Regular")
     ps_name = re.sub(r"[^A-Za-z0-9_-]", "", family) + "-" + style.replace(" ", "")
-    if style == "Light":
-        font["OS/2"].usWeightClass = 300
+    weight = {"Thin": 100, "ExtraLight": 200, "Light": 300, "Medium": 500, "SemiBold": 600, "ExtraBold": 800, "Black": 900}
+    if style in weight:
+        font["OS/2"].usWeightClass = weight[style]
     done = ["the encoding and mark positioning were added"]
     if fix_outlines:
         done.append("overlapping outlines were redrawn as clean shapes")
@@ -405,6 +410,10 @@ def convert(src, out_dir, layout_name="auto", suffix="Unicode", extra_maps=(), f
 
     os.makedirs(out_dir, exist_ok=True)
     dst = os.path.join(out_dir, ps_name + os.path.splitext(src)[1].lower())
+    # a fixed "modified" date (the day these were first converted, as in the site's zip): the same
+    # input always gives the same file
+    font["head"].modified = timestampFromString("Mon Dec 21 00:00:00 2026")
+    font.recalcTimestamp = False
     font.save(dst)
     report.update(
         output=dst,

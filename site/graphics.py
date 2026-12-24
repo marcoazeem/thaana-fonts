@@ -357,7 +357,7 @@ def fig_clean():
     for x, a1, a2 in ((ox, "overlapping outlines", "solid or hollow, by system"), (nx, "one clean outline", "the same everywhere")):
         cx = x + (ob[0] + ob[2]) / 2 * s
         body += [label(cx, 494, a1, "middle", "lbl strong"), label(cx, 512, a2, "middle")]
-    body.append(title_block(6, "overlaps cleaned"))
+    body.append(title_block(7, "overlaps cleaned"))
     return svg(fid, "".join(body), "Haleem Uivashaa: overlapping outlines that filled differently on different systems, redrawn as one clean outline.")
 
 
@@ -381,9 +381,37 @@ def fig_test():
     for gx in sorted({round(gx) for _, gx, _ in r_new}):   # glyph by glyph, the two lines line up
         body.append(f'<path class="guide" d="M{num(x0 + gx * s)} 120V470"/>')
     body.append(label(W - 36, 500, f"difference: {abs(w_old - w_new)} units", "end", "lbl strong"))
-    body.append(title_block(7, "tested against the old font"))
+    body.append(title_block(8, "tested against the old font"))
     return svg(fid, "".join(body), f"Lakudi: the same line in the old font ({w_old} units wide) and the converted one ({w_new} units wide), with every glyph in the same place.")
 
+
+# ── 8. drawn back to front: the RVS fonts ─────────────────────────────────────────────────────────
+def fig_mirror():
+    fid = "f8"
+    old = Font(os.path.join(ORIGINALS, "extra", "AKURH2RV.ttf"))
+    new = Font(os.path.join(CONVERTED, "Akuru-Bold.ttf"))
+    r_old, _ = old.shape("divehi basq", "ltr")       # typed the old way, in a left-to-right program
+    r_new, _ = new.shape("ދިވެހި ބަސް")
+    b_old, b_new = old.run_bounds(r_old), new.run_bounds(r_new)
+    union = (min(b_old[0], b_new[0]), min(b_old[1], b_new[1]), max(b_old[2], b_new[2]), max(b_old[3], b_new[3]))
+    bx, bw, bh = 300, W - 336, 130
+    axis = bx + bw / 2
+    s_ = fit_box(union, bx, 0, bw, bh)[2]            # one scale for both rows
+    body = [heading("akuru", "drawn mirrored for left-to-right programs, then printed flipped")]
+    body.append(f'<path class="guide" d="M{num(axis)} 112V496"/>')
+    body.append(label(axis, 104, "mirror axis", "middle"))
+    for run, f, b, top, tag, how in ((r_old, old, b_old, 128, "original, as typed", "a mirror image of the words"),
+                                     (r_new, new, b_new, 352, "converted", "flipped back, right to left")):
+        x = axis - (b[0] + b[2]) / 2 * s_
+        y = top + (bh - (union[3] - union[1]) * s_) / 2 + union[3] * s_
+        body.append(label(36, y - 18, tag, cls="lbl strong"))
+        body.append(label(36, y, how))
+        body.append(f'<path class="base" d="M{bx - 10} {num(y)}H{W - 36}"/>')
+        body.append(run_svg(f, run, x, y, s_, "glyph solid"))
+    body.append(flow(fid, f"M{num(axis - 46)} 312H{num(axis + 46)}", both=True))
+    body.append(label(axis + 58, 316, "flipped"))
+    body.append(title_block(6, "drawn back to front"))
+    return svg(fid, "".join(body), "Akuru: the words ދިވެހި ބަސް typed in the original, which come out as a mirror image, and in the converted font, flipped back to read right to left.")
 
 # ── hero: the word ތާނަ ("thaana") drawn from each font's file, on a drafting grid ─────────────────
 HERO_WORD = "ތާނަ"
@@ -420,7 +448,8 @@ def fig_hero_one(path, family, n):
 
 
 def hero_plates():
-    """[(family, svg)] for every converted font, in file-name order."""
+    """[(file name, label, svg)] for every converted font, in file-name order. The label is the family,
+    with the style added when it isn't Regular, since some families have more than one style here."""
     from fontTools.ttLib import TTFont as _T
     out = []
     files = [x for x in sorted(os.listdir(CONVERTED), key=str.lower) if x.lower().endswith((".otf", ".ttf"))]
@@ -428,7 +457,9 @@ def hero_plates():
         path = os.path.join(CONVERTED, name)
         nm = _T(path, lazy=True)["name"]
         family = nm.getDebugName(16) or nm.getDebugName(1)
-        out.append((family, fig_hero_one(path, family, n)))
+        style = nm.getDebugName(17) or nm.getDebugName(2)
+        lab = family if style == "Regular" else f"{family} {style}"
+        out.append((name, lab, fig_hero_one(path, lab, n)))
     return out
 
 
@@ -436,8 +467,8 @@ HERO_FIRST = "Haleem Uivashaa"   # the one in the page itself; the rest load fro
 
 
 def fig_hero():
-    family, plate = next(p for p in hero_plates() if p[0] == HERO_FIRST)
-    return f'<div class="hp on" data-family="{esc(family)}">{plate}</div>'
+    name, family, plate = next(p for p in hero_plates() if p[1] == HERO_FIRST)
+    return f'<div class="hp on" data-file="{esc(name)}">{plate}</div>'
 
 
 # ── the site icon: ތ (the first letter of ތާނަ) from Bodukuru, paper on ink, on a faint baseline ──
@@ -454,7 +485,7 @@ def favicon_svg(rounded=True):
 
 
 FIGURES = {"keys": fig_keys, "boxes": fig_boxes, "anatomy": fig_anatomy, "swap": fig_swap,
-           "built": fig_built, "clean": fig_clean, "test": fig_test, "hero": fig_hero}
+           "built": fig_built, "clean": fig_clean, "mirror": fig_mirror, "test": fig_test, "hero": fig_hero}
 
 
 def render_all():

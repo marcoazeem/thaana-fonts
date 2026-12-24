@@ -1,8 +1,165 @@
 // Written by build.py from ../converted. Don't edit by hand.
 window.THAANA = {
  "zip": "download/thaana-fonts-unicode.zip",
- "zipKb": 505,
+ "zipKb": 969,
  "fonts": [
+  {
+   "family": "Aammu Hima Thedhu",
+   "original": "Aammu HimaThedhu",
+   "style": "Regular",
+   "file": "download/AammuHimaThedhu-Regular.ttf",
+   "web": "fonts/web/AammuHimaThedhu-Regular.woff2",
+   "format": "TTF",
+   "kb": 30,
+   "fixes": [],
+   "maker": "Hassan Hameed with Hassan Shujau",
+   "notice": "Rasmee Kudhi is  CopyRight (c) 1994,  Created by Hassan Hameed with Hassan Shujau. All rights reserved",
+   "reserved": true
+  },
+  {
+   "family": "Ahamedey",
+   "original": "RVS Ahamedey PRB",
+   "style": "Regular",
+   "file": "download/Ahamedey-Regular.ttf",
+   "web": "fonts/web/Ahamedey-Regular.woff2",
+   "format": "TTF",
+   "kb": 23,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Akko",
+   "original": "AKKO",
+   "style": "Regular",
+   "file": "download/Akko-Regular.ttf",
+   "web": "fonts/web/Akko-Regular.woff2",
+   "format": "TTF",
+   "kb": 26,
+   "fixes": [
+    "ޘ was missing: built from the font's own ތ and dots",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Akuru",
+   "original": "RVS Akuru PRB",
+   "style": "Bold",
+   "file": "download/Akuru-Bold.ttf",
+   "web": "fonts/web/Akuru-Bold.woff2",
+   "format": "TTF",
+   "kb": 27,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Akuru 1",
+   "original": "RVS Akuru 1",
+   "style": "Regular",
+   "file": "download/Akuru1-Regular.ttf",
+   "web": "fonts/web/Akuru1-Regular.woff2",
+   "format": "TTF",
+   "kb": 23,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Akuru Lined",
+   "original": "RVS Akuru PRB Lined",
+   "style": "Bold",
+   "file": "download/AkuruLined-Bold.ttf",
+   "web": "fonts/web/AkuruLined-Bold.woff2",
+   "format": "TTF",
+   "kb": 53,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Akuru Lined 2",
+   "original": "RVS Akuru PRB Lined2",
+   "style": "Bold",
+   "file": "download/AkuruLined2-Bold.ttf",
+   "web": "fonts/web/AkuruLined2-Bold.woff2",
+   "format": "TTF",
+   "kb": 53,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Akuru Out",
+   "original": "RVSAkuruOUT",
+   "style": "Black",
+   "file": "download/AkuruOut-Black.ttf",
+   "web": "fonts/web/AkuruOut-Black.woff2",
+   "format": "TTF",
+   "kb": 45,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Akuru Out 1",
+   "original": "RVSAkuruOut1",
+   "style": "Regular",
+   "file": "download/AkuruOut1-Regular.ttf",
+   "web": "fonts/web/AkuruOut1-Regular.woff2",
+   "format": "TTF",
+   "kb": 36,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Akuru Outline",
+   "original": "RVS Akuru PRB Outline",
+   "style": "Bold",
+   "file": "download/AkuruOutline-Bold.ttf",
+   "web": "fonts/web/AkuruOutline-Bold.woff2",
+   "format": "TTF",
+   "kb": 42,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
   {
    "family": "Athu Casual",
    "original": "Athu Casual",
@@ -45,6 +202,86 @@ window.THAANA = {
    "fixes": [
     "ޘ, ޡ, ޞ and ޟ were on other keys",
     "ﷲ and Bismillah moved off # and *"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Cyprea",
+   "original": "RVS Cyprea PRB",
+   "style": "Bold",
+   "file": "download/Cyprea-Bold.ttf",
+   "web": "fonts/web/Cyprea-Bold.woff2",
+   "format": "TTF",
+   "kb": 27,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Cyprea",
+   "original": "RVS Cyprea PRB",
+   "style": "Regular",
+   "file": "download/Cyprea-Regular.ttf",
+   "web": "fonts/web/Cyprea-Regular.woff2",
+   "format": "TTF",
+   "kb": 26,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Cyprea",
+   "original": "RVS Cyprea PRB",
+   "style": "Thin",
+   "file": "download/Cyprea-Thin.ttf",
+   "web": "fonts/web/Cyprea-Thin.woff2",
+   "format": "TTF",
+   "kb": 26,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Cyprea 1",
+   "original": "RVSCyp1",
+   "style": "Regular",
+   "file": "download/Cyprea1-Regular.ttf",
+   "web": "fonts/web/Cyprea1-Regular.woff2",
+   "format": "TTF",
+   "kb": 24,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Cyprea 2",
+   "original": "RVSCyp2",
+   "style": "Regular",
+   "file": "download/Cyprea2-Regular.ttf",
+   "web": "fonts/web/Cyprea2-Regular.woff2",
+   "format": "TTF",
+   "kb": 24,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
    ],
    "maker": "",
    "notice": "",
@@ -280,6 +517,22 @@ window.THAANA = {
    "reserved": false
   },
   {
+   "family": "Mohd",
+   "original": "RVS Mohd",
+   "style": "Regular",
+   "file": "download/Mohd-Regular.ttf",
+   "web": "fonts/web/Mohd-Regular.woff2",
+   "format": "TTF",
+   "kb": 23,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
    "family": "Nasr",
    "original": "Nasr",
    "style": "Light",
@@ -296,6 +549,86 @@ window.THAANA = {
    "reserved": false
   },
   {
+   "family": "Novel 1",
+   "original": "Novel01",
+   "style": "Bold",
+   "file": "download/Novel1-Bold.ttf",
+   "web": "fonts/web/Novel1-Bold.woff2",
+   "format": "TTF",
+   "kb": 35,
+   "fixes": [
+    "ހ was on the wrong key"
+   ],
+   "maker": "Hassan Latheef Ahmed (a credit mark in the font)",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Novel 2",
+   "original": "Novel02",
+   "style": "Bold",
+   "file": "download/Novel2-Bold.ttf",
+   "web": "fonts/web/Novel2-Bold.woff2",
+   "format": "TTF",
+   "kb": 21,
+   "fixes": [],
+   "maker": "Paul R. Beam, 1994 (a © mark in the font)",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Novel 3",
+   "original": "Novel03",
+   "style": "Bold",
+   "file": "download/Novel3-Bold.ttf",
+   "web": "fonts/web/Novel3-Bold.woff2",
+   "format": "TTF",
+   "kb": 48,
+   "fixes": [],
+   "maker": "Paul R. Beam, 1994 (a © mark in the font)",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Novel 4",
+   "original": "Novel04",
+   "style": "Regular",
+   "file": "download/Novel4-Regular.ttf",
+   "web": "fonts/web/Novel4-Regular.woff2",
+   "format": "TTF",
+   "kb": 29,
+   "fixes": [],
+   "maker": "Paul R. Beam, 1994 (a © mark in the font)",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Raadhavalhi",
+   "original": "A_Raadhavalhi B",
+   "style": "Bold",
+   "file": "download/Raadhavalhi-Bold.ttf",
+   "web": "fonts/web/Raadhavalhi-Bold.woff2",
+   "format": "TTF",
+   "kb": 15,
+   "fixes": [],
+   "maker": "Hassan Hameed",
+   "notice": "Raadhavalhi is a modification of the script in the Radhavalhi published by Literary Council in 1979 and the Hebrew Miriam font.  Created by Hassan Hameed, August 1995.  Emphasis on readability for those used to normal fonts.  Bold version is a \"hand",
+   "reserved": false
+  },
+  {
+   "family": "Raadhavalhi",
+   "original": "A_Raadhavalhi",
+   "style": "Regular",
+   "file": "download/Raadhavalhi-Regular.ttf",
+   "web": "fonts/web/Raadhavalhi-Regular.woff2",
+   "format": "TTF",
+   "kb": 15,
+   "fixes": [],
+   "maker": "Hassan Hameed",
+   "notice": "Raadhavalhi is a modification of the script in the Radhavalhi published by Literary Council in 1979 and the Hebrew Miriam font.  Created by Hassan Hameed, August 1995.  Emphasis on readability for those used to normal fonts.",
+   "reserved": false
+  },
+  {
    "family": "Samee Avas Thaana",
    "original": "Samee Avas Thaana",
    "style": "Regular",
@@ -309,6 +642,35 @@ window.THAANA = {
    "maker": "Nexus Maldives Pvt. Ltd.",
    "notice": "Nexus Maldives Pvt. Ltd. 1999, 2020. All Rights Reserved",
    "reserved": true
+  },
+  {
+   "family": "Thaana Bold",
+   "original": "Thaana - BOLD",
+   "style": "Regular",
+   "file": "download/ThaanaBold-Regular.ttf",
+   "web": "fonts/web/ThaanaBold-Regular.woff2",
+   "format": "TTF",
+   "kb": 27,
+   "fixes": [
+    "ޘ was missing: built from the font's own ތ and dots",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Thaana Bold 2",
+   "original": "Thaana - Bold",
+   "style": "Bold",
+   "file": "download/ThaanaBold2-Bold.ttf",
+   "web": "fonts/web/ThaanaBold2-Bold.woff2",
+   "format": "TTF",
+   "kb": 39,
+   "fixes": [],
+   "maker": "",
+   "notice": "",
+   "reserved": false
   }
  ]
 };
