@@ -1,6 +1,6 @@
 # Dhivehi (Thaana) fonts: what was done and why
 
-Last updated: 24 December 2026.
+Last updated: 26 December 2026.
 
 ## Summary
 
@@ -111,6 +111,12 @@ Also found, and **not converted**:
 | RVS Randhoo | A re-edit of A_Randhoo, so the same restriction applies |
 | Akurub, Mv MAG Round Hollow | The files are damaged and cannot be read |
 | Faiy, ILHAM, Waheed, avas, faseyha, utheem, Kaani | Copies of fonts already converted or held back |
+
+A third folder of Dhivehi fonts (26 December 2026) had **no new fonts to convert**: its 70 old fonts were
+copies of the ones above, the same 6 restricted fonts, or "P" and "T" versions of fonts already handled.
+Faseyha P, Raadhavalhi P and Raadhavalhi FP are the converted Faseyha and Raadhavalhi designs on other keys,
+so they would convert to the same fonts; Ilham P, Utheem P, AammuFK P, Aa_Randhoo P and T, and A_Bismillah
+carry the same restrictions as their held-back originals.
 
 ## 3. The 45 converted fonts (in `converted/`)
 
