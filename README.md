@@ -13,9 +13,12 @@ them, so Thaana typed in them shows as empty boxes or in another font.
 The conversion:
 - moves every letter and vowel sign (fili) onto its Unicode Thaana character;
 - attaches each fili to its letter where the original drew it;
-- fixes what was wrong in the originals: letters on the wrong keys in 9 fonts, 5 missing letters
-  built from each font's own parts, overlapping outlines cleaned in 4 fonts, and 14 fonts that were
+- fixes what was wrong in the originals: letters on the wrong keys in 10 fonts, 5 missing letters
+  built from each font's own parts, overlapping outlines cleaned in 4 fonts, and 15 fonts that were
   drawn mirrored (for left-to-right programs) flipped back.
+
+Twelve of the fonts carry notices that restrict remapping or editing. They were held back until
+permission was given, and converted after that.
 
 The letter shapes are the original designers'. Every step, and how each font was checked, is in
 [REPORT.md](REPORT.md).
@@ -67,6 +70,18 @@ The letter shapes are the original designers'. Every step, and how each font was
 | Raadhavalhi | Bold | A_Raadhavalhi B |
 | Thaana Bold | Regular | Thaana - BOLD |
 | Thaana Bold 2 | Bold | Thaana - Bold |
+| Ilham | Regular | A_Ilham |
+| Kaani | Regular | A_Kaani |
+| Midhili | Regular | A_Midhili |
+| Uni | Regular | A_Uni |
+| Waheed | Regular | A_Waheed |
+| Waheed College | Regular | A_Waheed College |
+| Utheem | Regular | A_Utheem |
+| Aammu F Rasmy | Regular | AammuFRasmy |
+| Aammu F Thedhu | Regular | AammuFThedhu |
+| Aammu FK | Regular | A_AammuFK |
+| Randhoo | Regular | A_Randhoo |
+| Randhoo 2 | Regular | RVS Randhoo |
 
 The font files are in [`converted/`](converted).
 
@@ -74,9 +89,9 @@ The font files are in [`converted/`](converted).
 
 | Path | What it is |
 |---|---|
-| `converted/` | The 45 converted fonts (OTF and TTF) |
+| `converted/` | The 57 converted fonts (OTF and TTF) |
 | `thaana_unicode.py` | The converter: one legacy font in, one Unicode font out |
-| `convert_all.py` | Converts all 45 with their per-font fixes; each fix has a comment saying why |
+| `convert_all.py` | Converts all 57 with their per-font fixes; each fix has a comment saying why |
 | `REPORT.md` | What was done to each font, why, and how it was tested |
 | `site/` | The download site, fonts.oteltech.com (a static Cloudflare Worker) |
 
@@ -86,7 +101,8 @@ You need Python 3 with `fontTools`. The outline clean-up also needs `skia-pathop
 build needs `brotli` and `uharfbuzz`.
 
 The original legacy fonts are **not** in this repository. To rebuild, put them in
-`all_fonts/ef`, `all_fonts/et` and `all_fonts/extra` under the file names listed in `convert_all.py`, then:
+`all_fonts/ef`, `all_fonts/et`, `all_fonts/extra` and `all_fonts/permission` under the file names listed in
+`convert_all.py`, then:
 
 ```
 python3 convert_all.py          # writes converted/

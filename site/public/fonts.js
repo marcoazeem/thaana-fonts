@@ -1,8 +1,53 @@
 // Written by build.py from ../converted. Don't edit by hand.
 window.THAANA = {
  "zip": "download/thaana-fonts-unicode.zip",
- "zipKb": 969,
+ "zipKb": 1219,
  "fonts": [
+  {
+   "family": "Aammu FK",
+   "original": "A_AammuFK",
+   "style": "Regular",
+   "file": "download/AammuFK-Regular.ttf",
+   "web": "fonts/web/AammuFK-Regular.woff2",
+   "format": "TTF",
+   "kb": 26,
+   "fixes": [
+    "Converted with permission"
+   ],
+   "maker": "Written by Abdulla Waheed; edited by Hassan Hameed; managed by Hassan Shujau, 1995",
+   "notice": "Written by Abdulla Waheed;  Edited by Hassan Hameed;  Managed by Hassan Shujau.  Copyright, 1995.  Modification restricted without written permission.  Revised in February 1996 by Hassan Hameed.",
+   "reserved": false
+  },
+  {
+   "family": "Aammu F Rasmy",
+   "original": "AammuFRasmy",
+   "style": "Regular",
+   "file": "download/AammuFRasmy-Regular.ttf",
+   "web": "fonts/web/AammuFRasmy-Regular.woff2",
+   "format": "TTF",
+   "kb": 34,
+   "fixes": [
+    "Converted with permission"
+   ],
+   "maker": "Written by Abdulla Waheed; edited by Hassan Hameed; managed by Hassan Shujau, 1995",
+   "notice": "Written by Abdulla Waheed;  Edited by Hassan Hameed;  Managed by Hassan Shujau.  Copyright, 1995.  Modification restricted without written permission.",
+   "reserved": false
+  },
+  {
+   "family": "Aammu F Thedhu",
+   "original": "AammuFThedhu",
+   "style": "Regular",
+   "file": "download/AammuFThedhu-Regular.ttf",
+   "web": "fonts/web/AammuFThedhu-Regular.woff2",
+   "format": "TTF",
+   "kb": 33,
+   "fixes": [
+    "Converted with permission"
+   ],
+   "maker": "Hassan Shujau and Ibrahim Waheed (Office of the President), assisted by Hassan Hameed",
+   "notice": "Created by Hassan Shujau and Ibrahim Waheed, Office of the President.  Assisted by Hassan Hameed.  All rights reserved.  Modification not allowed without written permission.  Copyright, 1995.",
+   "reserved": true
+  },
   {
    "family": "Aammu Hima Thedhu",
    "original": "Aammu HimaThedhu",
@@ -474,6 +519,36 @@ window.THAANA = {
    "reserved": false
   },
   {
+   "family": "Ilham",
+   "original": "A_Ilham",
+   "style": "Regular",
+   "file": "download/Ilham-Regular.ttf",
+   "web": "fonts/web/Ilham-Regular.woff2",
+   "format": "TTF",
+   "kb": 23,
+   "fixes": [
+    "Converted with permission"
+   ],
+   "maker": "Started by Ilham as a GCE O-level project; completely revised by Hassan Hameed",
+   "notice": "A_Ilham was initially started by Ilham as a GCE OL Project.  Completely revised by Hassan Hameed.  Calligraphy from Dhuroosul Akhlaaq.  Font remapping is not allowed.  Copyright 1996",
+   "reserved": false
+  },
+  {
+   "family": "Kaani",
+   "original": "A_Kaani",
+   "style": "Regular",
+   "file": "download/Kaani-Regular.otf",
+   "web": "fonts/web/Kaani-Regular.woff2",
+   "format": "OTF",
+   "kb": 16,
+   "fixes": [
+    "Converted with permission"
+   ],
+   "maker": "Dr Hassan Hameed, 1998",
+   "notice": "1998 (c) Dr Hassan Hameed.  October 17.  Font remapping not allowed. A_Kaani is based on Athireege Thaana and modern styles.",
+   "reserved": false
+  },
+  {
    "family": "Koagannu",
    "original": "A_Koagannu",
    "style": "Regular",
@@ -514,6 +589,21 @@ window.THAANA = {
    ],
    "maker": "Hassan Hameed",
    "notice": "Lakudi is based on David.  Experimental font created with readability in mind.  Hassan Hameed 1995.",
+   "reserved": false
+  },
+  {
+   "family": "Midhili",
+   "original": "A_Midhili",
+   "style": "Regular",
+   "file": "download/Midhili-Regular.otf",
+   "web": "fonts/web/Midhili-Regular.woff2",
+   "format": "OTF",
+   "kb": 16,
+   "fixes": [
+    "Converted with permission"
+   ],
+   "maker": "Dr Hassan Hameed, 1998",
+   "notice": "1998 (c) Dr Hassan Hameed.  October 17.  Font remapping not allowed. A_Midhili is based on Athireege Thaana and modern styles.",
    "reserved": false
   },
   {
@@ -629,6 +719,37 @@ window.THAANA = {
    "reserved": false
   },
   {
+   "family": "Randhoo",
+   "original": "A_Randhoo",
+   "style": "Regular",
+   "file": "download/Randhoo-Regular.ttf",
+   "web": "fonts/web/Randhoo-Regular.woff2",
+   "format": "TTF",
+   "kb": 22,
+   "fixes": [
+    "Converted with permission"
+   ],
+   "maker": "Edited by Abdulla Waheed; defined by Hassan Hameed, with thanks to Hassan Shujau, 1995",
+   "notice": "This font is edited by Abdulla Waheed.  Defined by Hassan Hameed.  Thanks to Hassan Shujau.   Key remapping and editing restricted.  This version is dated 30th August 1995.",
+   "reserved": false
+  },
+  {
+   "family": "Randhoo 2",
+   "original": "RVS Randhoo",
+   "style": "Regular",
+   "file": "download/Randhoo2-Regular.ttf",
+   "web": "fonts/web/Randhoo2-Regular.woff2",
+   "format": "TTF",
+   "kb": 20,
+   "fixes": [
+    "Converted with permission",
+    "Drawn mirrored in the original: flipped back"
+   ],
+   "maker": "Re-edited by Mohamed, from Randhoo",
+   "notice": "Re-edited by Mohamed",
+   "reserved": false
+  },
+  {
    "family": "Samee Avas Thaana",
    "original": "Samee Avas Thaana",
    "style": "Regular",
@@ -670,6 +791,67 @@ window.THAANA = {
    "fixes": [],
    "maker": "",
    "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Uni",
+   "original": "A_Uni",
+   "style": "Regular",
+   "file": "download/Uni-Regular.otf",
+   "web": "fonts/web/Uni-Regular.woff2",
+   "format": "OTF",
+   "kb": 15,
+   "fixes": [
+    "Converted with permission",
+    "ޤ was missing from its key (q held a ގ without dots): taken from the font's second set of letters"
+   ],
+   "maker": "Dr Hassan Hameed, 1998",
+   "notice": "1998 (c) Dr Hassan Hameed.  October 17.  Font remapping not allowed. A_Uni is based on Athireege Thaana and modern styles.",
+   "reserved": false
+  },
+  {
+   "family": "Utheem",
+   "original": "A_Utheem",
+   "style": "Regular",
+   "file": "download/Utheem-Regular.otf",
+   "web": "fonts/web/Utheem-Regular.woff2",
+   "format": "OTF",
+   "kb": 70,
+   "fixes": [
+    "Converted with permission"
+   ],
+   "maker": "Hassan Shujau and Hassan Hameed; calligraphy by Abdulla Waheed, 1995",
+   "notice": "Created by Hassan Shujau and Hassan Hameed.  Key remapping and editing restricted. Calligraphy: Abdulla Waheed.  1995",
+   "reserved": false
+  },
+  {
+   "family": "Waheed",
+   "original": "A_Waheed",
+   "style": "Regular",
+   "file": "download/Waheed-Regular.otf",
+   "web": "fonts/web/Waheed-Regular.woff2",
+   "format": "OTF",
+   "kb": 66,
+   "fixes": [
+    "Converted with permission"
+   ],
+   "maker": "Hassan Shujau and Hassan Hameed; named after the calligrapher Abdulla Waheed",
+   "notice": "Named after the Calligrapher, Mr Abdulla Waheed of the Office of the President.   Created by Hassan Shujau and Hassan Hameed.  Key remapping and editing restricted.  This version is dated 2nd January 1996.",
+   "reserved": false
+  },
+  {
+   "family": "Waheed College",
+   "original": "A_Waheed College",
+   "style": "Regular",
+   "file": "download/WaheedCollege-Regular.otf",
+   "web": "fonts/web/WaheedCollege-Regular.woff2",
+   "format": "OTF",
+   "kb": 65,
+   "fixes": [
+    "Converted with permission"
+   ],
+   "maker": "Hassan Shujau and Hassan Hameed; named after the calligrapher Abdulla Waheed",
+   "notice": "Named after the Calligrapher, Mr Abdulla Waheed of the Office of the President.   Created by Hassan Shujau and Hassan Hameed.  Key remapping and editing restricted.  This version is dated 2nd January 1996.",
    "reserved": false
   }
  ]

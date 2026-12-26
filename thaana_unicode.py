@@ -216,7 +216,7 @@ def set_names(font, family, style, ps_name, version, description):
 
 
 def convert(src, out_dir, layout_name="auto", suffix="Unicode", extra_maps=(), fix_outlines=False, family=None,
-            style=None, notes=(), wide_fili=0.0):
+            style=None, notes=(), wide_fili=0.0, drop=()):
     font = TTFont(src)
     if "glyf" in font:
         # Keep the stored glyph bounds and side bearings byte-for-byte. Several of these fonts have
@@ -281,7 +281,15 @@ def convert(src, out_dir, layout_name="auto", suffix="Unicode", extra_maps=(), f
         new_cmap[cp] = g
     letter_keys = set(range(0x41, 0x5B)) | set(range(0x61, 0x7B))
     explicit = {ord(k) for k in list(wanted) + list(layout["fili"])}
+    # drop: ranges such as "0080-00FF" - characters the old font used for things other than themselves
+    # (a second set of Thaana letters on Latin-1, say), left out so typing them doesn't show a Thaana letter
+    dropped = set()
+    for r in drop:
+        a, _, b = r.partition("-")
+        dropped.update(range(int(a, 16), int(b or a, 16) + 1))
     for cp, g in sorted(keymap.items()):
+        if cp in dropped:
+            continue
         if cp in letter_keys:
             if cp not in explicit and not empty(g):
                 report["dropped_keys"].append(chr(cp))

@@ -88,6 +88,19 @@ NAMES = {
     "extra/RVSCYP10.TTF": ("Cyprea 1", "Regular"),
     "extra/RVSCYP20.TTF": ("Cyprea 2", "Regular"),          # same outlines as "RVS Cyp1" (not kept)
     "extra/RVSMOHD0.TTF": ("Mohd", "Regular"),
+    # held back until the user had permission (26 Dec 2026): all_fonts/permission
+    "permission/A_Ilham.TTF": ("Ilham", "Regular"),
+    "permission/A_Kaani.otf": ("Kaani", "Regular"),
+    "permission/A_Midhili.otf": ("Midhili", "Regular"),
+    "permission/A_Uni.otf": ("Uni", "Regular"),
+    "permission/A_Waheed.otf": ("Waheed", "Regular"),             # (RVS AWaheed is the same design: not kept)
+    "permission/A_Waheed_College.otf": ("Waheed College", "Regular"),
+    "permission/utheem.otf": ("Utheem", "Regular"),
+    "permission/Aafrasmy.ttf": ("Aammu F Rasmy", "Regular"),
+    "permission/Aafthedu.ttf": ("Aammu F Thedhu", "Regular"),
+    "permission/Amufk2.ttf": ("Aammu FK", "Regular"),
+    "permission/Randhoo.ttf": ("Randhoo", "Regular"),
+    "permission/RVSRAND0.TTF": ("Randhoo 2", "Regular"),         # "RVS Randhoo", a re-edit of Randhoo
 }
 
 FONTS = [
@@ -170,6 +183,23 @@ FONTS = [
     dict(file="extra/Athiri02.ttf", maps=["|=none"]),   # | holds a mark: "(c) 1994 Paul R. Beam"
     dict(file="extra/Athiri01.ttf", maps=["|=none"]),
     dict(file="extra/Athiri.ttf", maps=["|=none"]),
+    # ---- held back until permission was given (26 Dec 2026): all_fonts/permission -------------------
+    dict(file="permission/A_Ilham.TTF"),
+    # Kaani, Midhili, Uni: Latin-1 (and oe, Y-diaeresis, single guillemets) holds a second set of Thaana letters
+    # and small fili, left out so typing those characters doesn't show Thaana; the dashes and quotes stay
+    dict(file="permission/A_Kaani.otf", drop=["0080-00FF", "0152-0178", "2039-203A"]),
+    dict(file="permission/A_Midhili.otf", drop=["0080-00FF", "0152-0178", "2039-203A"]),
+    dict(file="permission/A_Uni.otf", drop=["0080-00FF", "0152-0178", "2039-203A"],
+         maps=["q=none",             # q held a gaafu without dots ...
+               "\u00e2=07A4"]),      # ... the real qaafu (two dots) is in the second set, on a-circumflex
+    dict(file="permission/A_Waheed.otf"),
+    dict(file="permission/A_Waheed_College.otf"),
+    dict(file="permission/utheem.otf"),
+    dict(file="permission/Aafrasmy.ttf", drop=["0153", "203A"]),   # a stray bar on oe, a brace on the guillemet
+    dict(file="permission/Aafthedu.ttf", drop=["0153", "203A"]),
+    dict(file="permission/Amufk2.ttf"),
+    dict(file="permission/Randhoo.ttf"),
+    dict(file="permission/RVSRAND0.TTF", mirror=True),              # drawn mirrored, like the other RVS fonts
     # the RVS fonts: drawn mirrored; flipped back. ~ held a (mirrored) Bismillah, x a multiplication sign
     dict(file="extra/AHMED2RV.ttf", mirror=True, maps=["~=FDFD", "x=00D7"]),
     dict(file="extra/AKURH2RV.ttf", mirror=True, maps=["~=FDFD", "x=00D7"]),
@@ -366,7 +396,8 @@ def main():
             if spec.get("mirror"):
                 notes.append("The original was drawn mirrored (for left-to-right programs); every glyph is flipped back.")
             r = tu.convert(src, args.out, "auto", "Unicode", spec.get("maps", []), spec.get("fix_outlines", False),
-                           family=family, style=style, notes=notes, wide_fili=spec.get("wide_fili", 0.0))
+                           family=family, style=style, notes=notes, wide_fili=spec.get("wide_fili", 0.0),
+                           drop=spec.get("drop", ()))
             print(f"{spec['file']}  ->  {os.path.relpath(r['output'], HERE)}")
             print(f"   {r['layout']} layout, {len(r['thaana'])} Thaana characters"
                   + (f", missing {' '.join(r['missing_thaana'])}" if r["missing_thaana"] else "")
