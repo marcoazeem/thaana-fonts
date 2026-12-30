@@ -4,7 +4,9 @@
   "compatibility_date": "2026-12-01",
   // Static site only: everything in public/ is served as-is.
   "assets": {
-    "directory": "public"
+    "directory": "public",
+    // Anything that doesn't exist gets public/404.html (shared; see marcoazeem-design/README.md).
+    "not_found_handling": "404-page"
   },
   // Attaches fonts.oteltech.com on deploy; Cloudflare creates the DNS record and HTTPS.
   "routes": [

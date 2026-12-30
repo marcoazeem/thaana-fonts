@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<!-- The 404 page of every oteltech site. The original is marcoazeem-design/public/404.html; tools/copy-404.sh
+     copies it to the others. Styles, fonts and 3D all come from design.oteltech.com. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found · marco azeem</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<style>html { background: #0a0a0a; color: #fafafa; font-family: system-ui, sans-serif; }</style>
+<link rel="icon" href="https://design.oteltech.com/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://design.oteltech.com/system.css">
+<link rel="stylesheet" href="https://design.oteltech.com/style.css">
+</head>
+<body class="ink" data-theme="ink">
+<main class="lost">
+  <div class="nowhere" id="nowhere" role="img" aria-label="404. The zero is a little character running in a hamster wheel.">
+    <svg viewBox="-12.5 -7.9 25 8.7" aria-hidden="true"><g id="fours" fill="currentColor"></g><g fill="none" stroke="currentColor" stroke-width=".22" stroke-linecap="round"><circle cy="-3.65" r="3.3"/><path d="M-3.7 0H3.7M0-3.65-2.6 0M0-3.65 2.6 0"/></g><g transform="translate(0 -3.3)" fill="currentColor"><rect x="-1" y="-1.6" width="2" height="2.7" rx="1"/><path d="M-.45 1v1.3M.45 1v1.3M0-1.5v-.7" stroke="currentColor" stroke-width=".22" stroke-linecap="round"/><circle cx=".1" cy="-.5" r=".17" fill="#0a0a0a"/><circle cx=".65" cy="-.5" r=".17" fill="#0a0a0a"/></g></svg>
+  </div>
+  <h1>There's nothing here.</h1>
+  <a class="link" href="/">Back to the start</a>
+</main>
+<script>
+{
+  const box = document.getElementById("nowhere");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // the drawn 4s, shown until the 3D ones are ready (and for good if they can't be)
+  const four = ["X..X.", "X..X.", "XXXXX", "...X.", "...X."], c = 1.4;
+  document.getElementById("fours").innerHTML = [-8.2, 8.2].map((x) => four.map((r, y) => [...r].map((v, i) => v === "X" ? `<rect x="${x + (i - 2.5) * c}" y="${(y - 5) * c}" width="${c + 0.02}" height="${c + 0.02}"/>` : "").join("")).join("")).join("");
+  const s = document.createElement("script");
+  s.src = "https://design.oteltech.com/three-d.js";
+  s.onload = () => THREED.lost(box, { still }).then(() => { box.dataset.state = "here"; }).catch((e) => console.warn("no 3D here:", e));
+  document.body.append(s);
+}
+</script>
+</body>
+</html>
