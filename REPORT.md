@@ -484,6 +484,9 @@ The eight plates in the tour:
 **What's on it:**
 - **Each font as a row:** its name, its original name where that differs ("Was A_Haleem Uivashaa"),
   the fixes made, a live preview and a download link.
+- **Pages:** the font list and the credits show 12 fonts at a time (since 30 December 2026: with 82 fonts the
+  list was about 23 screens long on a computer). The list has page numbers above and below it, with the first and last font
+  of the page; its page is kept in the address (`#fonts-3`), so a reload or a shared link opens the same one.
 - **The type tester and the hero specimen,** described above.
 - **Download all:** a 1.8 MB zip with every font and a copyright note.
 - **Why they were converted:** taken from this report.

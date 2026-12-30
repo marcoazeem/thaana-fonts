@@ -11,6 +11,7 @@ the only build step is `build.py`.
   (woff2 copies for the previews) and `public/fonts.js` (the list the page draws).
   - To leave a font off the site, add its file name to `SKIP` in build.py.
   - Per-font notes (`FIXES`) and makers (`MAKER`) are also in build.py.
+- **Pages:** the font list and the credits show 12 fonts at a time (`PER` in index.html).
 - **Preview:** open `public/index.html`, or `npm run dev`.
 - **Live at https://fonts.oteltech.com** (route in `wrangler.jsonc`). Publish with `npm run deploy`.
   Nothing deploys on its own. If wrangler says "Not logged in", run `npx wrangler login` and retry.

@@ -131,7 +131,17 @@
 
   /* ── The fonts: one row each; every preview sized so its letters fill the same height.
         Hover a row for the outline view: the letters as drawn, with their baseline ── */
-  .list { margin-top: 72px; border-bottom: 1px solid var(--line); counter-reset: font; }
+  .list { border-bottom: 1px solid var(--line); counter-reset: font; }
+  /* the pages of the font list and of the credits: which fonts these are, then the page numbers */
+  [hidden] { display: none !important; }
+  .pager { display: flex; align-items: center; justify-content: space-between; gap: 14px 32px; padding: 20px 0; font-size: 14.5px; color: var(--muted); }
+  .list-top { margin-top: 48px; }
+  .pager .nums { display: flex; flex: none; }
+  .pager button { appearance: none; border: 0; background: none; color: var(--soft); font: inherit; font-weight: 500; line-height: 1;
+                  width: 40px; height: 40px; padding: 0; cursor: pointer; transition: background .2s, color .2s; }
+  .pager button[aria-current] { background: var(--text); color: var(--page); cursor: default; }
+  .pager button[aria-disabled="true"] { opacity: .3; cursor: default; }
+  @media (hover: hover) { .pager button:not([aria-current], [aria-disabled="true"]):hover { background: var(--line); color: var(--text); } }
   .font { display: grid; grid-template-columns: minmax(250px, 4fr) minmax(0, 8fr); column-gap: 48px; align-items: center;
           border-top: 1px solid var(--line); padding: 34px 0; }
   .font .meta::before { counter-increment: font; content: counter(font, decimal-leading-zero); display: block; margin-bottom: 12px;
@@ -255,6 +265,7 @@
   .log caption { text-align: left; color: var(--muted); padding-bottom: 14px; font-size: 14.5px; }
   .log th { text-align: left; font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: .2em; color: var(--muted);
             padding: 12px 20px 12px 0; border-bottom: 1px solid var(--line); }
+  .log th:nth-child(1) { width: 20%; } .log th:nth-child(2) { width: 30%; }   /* the same columns on every page */
   .log td { padding: 16px 20px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--soft); }
   .log td:first-child { font-weight: 500; color: var(--text); white-space: nowrap; }
   .log td.none { color: var(--muted); }
@@ -265,7 +276,7 @@
            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; }
   footer a { color: var(--soft); }
 
-  @media (max-width: 1100px) { .wrap { padding: 0 32px; } .font { grid-template-columns: minmax(220px, 4fr) minmax(0, 7fr); }
+  @media (max-width: 1100px) { .wrap { padding: 0 32px; } .log td:first-child { white-space: normal; } .font { grid-template-columns: minmax(220px, 4fr) minmax(0, 7fr); }
                                .tour { column-gap: 40px; grid-template-columns: minmax(300px, 5fr) minmax(0, 6fr); } }
   @media (max-width: 860px) {
     .wrap { padding: 0 20px; }
@@ -278,6 +289,9 @@
     .tester .bar > span:first-child { display: none; }
     section { padding: 96px 0; }
     .font { grid-template-columns: 1fr; padding: 28px 0; }
+    .pager { flex-direction: column; align-items: stretch; }
+    .pager .nums { justify-content: space-between; }
+    .pager button { flex: 0 1 40px; min-width: 0; }
     .spec { margin-top: 10px; height: 84px; }
     /* phones: the plate pinned near the top, the steps scrolling under it */
     .tour { grid-template-columns: minmax(0, 1fr); }
@@ -614,6 +628,60 @@
       <td>${esc(f.original || f.family)}${f.original && same(f.original) !== same(f.family) ? `<span class="now">${esc(f.family)}</span>` : ""}</td>
       <td class="${f.maker ? "" : "none"}">${esc(f.maker || "Not stated in the font")}</td>
       <td class="${f.notice ? "" : "none"}">${esc(f.notice || "No copyright notice in the font")}</td></tr>`).join("");
+
+  // ── pages, PER fonts at a time: the list (page numbers above and below it) and the credits (below) ──
+  // The list's page is kept in the address (#fonts-3), so a reload or a shared link opens the same one.
+  const PER = 12;
+  const paginate = (el, items, what, above, turned) => {
+    const pages = Math.ceil(items.length / PER), navs = [];
+    let page = 0;
+    const open = p => {
+      page = Math.min(pages - 1, Math.max(0, p));
+      const from = page * PER, to = Math.min(items.length, from + PER);
+      items.forEach((it, i) => { it.hidden = i < from || i >= to; });
+      navs.forEach(nav => {
+        $(".which", nav).textContent = `${from + 1}–${to} of ${items.length} · ${named(FONTS[from])} to ${named(FONTS[to - 1])}`;
+        $$("[data-page]", nav).forEach(b => +b.dataset.page === page ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+        $("[data-by='-1']", nav).setAttribute("aria-disabled", page === 0);
+        $("[data-by='1']", nav).setAttribute("aria-disabled", page === pages - 1);
+      });
+      turned(page, from);
+    };
+    for (const where of above ? ["beforebegin", "afterend"] : ["afterend"]) {
+      const nav = document.createElement("nav"), below = where === "afterend";
+      nav.className = "pager" + (below ? "" : " list-top");
+      nav.setAttribute("aria-label", what + (below && above ? ", below the list" : ""));
+      nav.innerHTML = `<span class="which"${navs.length ? "" : ' aria-live="polite"'}></span><span class="nums"><button type="button" data-by="-1" aria-label="Previous page">‹</button>${
+        Array.from({ length: pages }, (_, i) => `<button type="button" data-page="${i}" aria-label="Page ${i + 1}">${i + 1}</button>`).join("")
+        }<button type="button" data-by="1" aria-label="Next page">›</button></span>`;
+      nav.addEventListener("click", e => {
+        const b = e.target.closest("button");
+        if (!b || b.getAttribute("aria-disabled") === "true" || b.hasAttribute("aria-current")) return;
+        open(b.dataset.by ? page + +b.dataset.by : +b.dataset.page);
+        if (below) {                                      // from the bottom, start the new page at its top
+          const top = above ? navs[0] : el;
+          scrollTo({ top: top.getBoundingClientRect().top + scrollY - 24, behavior: "instant" });
+          const to = above ? $("[aria-current]", top) : el;
+          if (to === el) el.tabIndex = -1;
+          to.focus({ preventScroll: true });
+        }
+        dispatchEvent(new Event("scroll"));               // the page's height changed: let the scroll scene catch up
+      });
+      navs.push(nav);
+      el.insertAdjacentElement(where, nav);
+    }
+    return open;
+  };
+  const asked = /^#fonts-(\d+)$/.exec(location.hash);
+  let first = true;
+  paginate(list, rows, "Pages of fonts", true, (page, from) => {
+    list.style.counterReset = "font " + from;
+    rows.filter(r => !r.hidden && r.classList.contains("ready")).forEach(fitRow);   // the preview text may have changed since
+    if (!first) try { history.replaceState(null, "", page ? "#fonts-" + (page + 1) : "#fonts"); } catch {}
+    first = false;
+  })(asked ? asked[1] - 1 : 0);
+  if (asked) requestAnimationFrame(() => { if (scrollY < 10) $("#fonts").scrollIntoView({ behavior: "instant" }); });
+  paginate($("#credits"), $$("#credits tbody tr"), "Pages of credits", false, () => {})(0);
 
   // ── the tester and the hero plate: one font at a time, the same one in both ──
   const tester = $("#tester"), sayBox = $("#sayBox"), sayT = $(".t", sayBox), say = $("#say"), say2 = $("#say2");
