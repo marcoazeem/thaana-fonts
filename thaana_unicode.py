@@ -263,7 +263,7 @@ def convert(src, out_dir, layout_name="auto", suffix="Unicode", extra_maps=(), f
     wanted.update(layout["extra"])
     moved = set()  # keys given with --map: they are moved, never also kept on their own key
     for spec in extra_maps:
-        key, _, hexcp = spec.partition("=")
+        key, hexcp = spec[:1], spec[2:] if spec[1:2] == "=" else ""   # not partition: the key can be = itself
         if len(key) != 1 or not (hexcp.lower() == "none" or re.fullmatch(r"[0-9A-Fa-f]{4,6}", hexcp)):
             die(f"bad --map value {spec!r}; expected KEY=HEX such as P=FDFD, or KEY=none")
         moved.add(ord(key))

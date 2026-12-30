@@ -1,7 +1,7 @@
 // Written by build.py from ../converted. Don't edit by hand.
 window.THAANA = {
  "zip": "download/thaana-fonts-unicode.zip",
- "zipKb": 1219,
+ "zipKb": 1806,
  "fonts": [
   {
    "family": "Aammu FK",
@@ -17,6 +17,21 @@ window.THAANA = {
    "maker": "Written by Abdulla Waheed; edited by Hassan Hameed; managed by Hassan Shujau, 1995",
    "notice": "Written by Abdulla Waheed;  Edited by Hassan Hameed;  Managed by Hassan Shujau.  Copyright, 1995.  Modification restricted without written permission.  Revised in February 1996 by Hassan Hameed.",
    "reserved": false
+  },
+  {
+   "family": "Aammu F Kathi",
+   "original": "AammuFKathi",
+   "style": "Regular",
+   "file": "download/AammuFKathi-Regular.ttf",
+   "web": "fonts/web/AammuFKathi-Regular.woff2",
+   "format": "TTF",
+   "kb": 32,
+   "fixes": [
+    "Converted with permission"
+   ],
+   "maker": "Hassan Shujau and Ibrahim Waheed (Office of the President), assisted by Hassan Hameed, 1995",
+   "notice": "Created by Hassan Shujau and Ibrahim Waheed, Office of the President.  Assisted by Hassan Hameed.  All rights reserved.  Modification not allowed without written permission.  Copyright, 1995.",
+   "reserved": true
   },
   {
    "family": "Aammu F Rasmy",
@@ -78,6 +93,22 @@ window.THAANA = {
    "reserved": false
   },
   {
+   "family": "Aisha",
+   "original": "AISHA",
+   "style": "Light",
+   "file": "download/Aisha-Light.ttf",
+   "web": "fonts/web/Aisha-Light.woff2",
+   "format": "TTF",
+   "kb": 33,
+   "fixes": [
+    "ޘ, ޡ, ޞ and ޟ were on other keys",
+    "ﷲ and Bismillah moved off # and *"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
    "family": "Akko",
    "original": "AKKO",
    "style": "Regular",
@@ -120,6 +151,21 @@ window.THAANA = {
    "fixes": [
     "Drawn mirrored in the original: flipped back",
     "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Akuru 2",
+   "original": "Akuru",
+   "style": "Regular",
+   "file": "download/Akuru2-Regular.ttf",
+   "web": "fonts/web/Akuru2-Regular.woff2",
+   "format": "TTF",
+   "kb": 32,
+   "fixes": [
+    "The original file was damaged: repaired"
    ],
    "maker": "",
    "notice": "",
@@ -206,6 +252,41 @@ window.THAANA = {
    "reserved": false
   },
   {
+   "family": "Arabithaana",
+   "original": "PM_Arabithaana (®phârisch)",
+   "style": "Regular",
+   "file": "download/Arabithaana-Regular.ttf",
+   "web": "fonts/web/Arabithaana-Regular.woff2",
+   "format": "TTF",
+   "kb": 36,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back",
+    "ޤ and ﷲ were on each other's keys",
+    "Bismillah on ﷽",
+    "Has no full stop: it shows in another font"
+   ],
+   "maker": "Registered to Abdulla Farish",
+   "notice": "This font is registered to Abdulla Farish",
+   "reserved": false
+  },
+  {
+   "family": "Areenum",
+   "original": "Areenum",
+   "style": "Light",
+   "file": "download/Areenum-Light.ttf",
+   "web": "fonts/web/Areenum-Light.woff2",
+   "format": "TTF",
+   "kb": 36,
+   "fixes": [
+    "ޘ was missing: built from the font's own ތ and dots",
+    "ޞ and ޟ were on each other's keys",
+    "ﷲ moved off #"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
    "family": "Athu Casual",
    "original": "Athu Casual",
    "style": "Regular",
@@ -215,6 +296,38 @@ window.THAANA = {
    "kb": 20,
    "fixes": [
     "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Atuakuru",
+   "original": "Atuakuru",
+   "style": "Light",
+   "file": "download/Atuakuru-Light.ttf",
+   "web": "fonts/web/Atuakuru-Light.woff2",
+   "format": "TTF",
+   "kb": 36,
+   "fixes": [
+    "ޘ, ޡ, ޞ and ޟ were on other keys",
+    "ﷲ moved off #"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Atuliyun",
+   "original": "ATULIYUN",
+   "style": "Light",
+   "file": "download/Atuliyun-Light.ttf",
+   "web": "fonts/web/Atuliyun-Light.woff2",
+   "format": "TTF",
+   "kb": 37,
+   "fixes": [
+    "ޘ, ޡ, ޞ and ޟ were on other keys",
+    "ﷲ moved off #"
    ],
    "maker": "",
    "notice": "",
@@ -361,6 +474,34 @@ window.THAANA = {
    "reserved": true
   },
   {
+   "family": "Funa",
+   "original": "A_Funa",
+   "style": "Bold",
+   "file": "download/Funa-Bold.ttf",
+   "web": "fonts/web/Funa-Bold.woff2",
+   "format": "TTF",
+   "kb": 57,
+   "fixes": [],
+   "maker": "Dr Hassan Hameed, 1999; based on calligraphy in Viyafaari Miadhu, 1968",
+   "notice": "(c) 1999 Dr Hassan Hameed.  This font is based on the calligraphy on the first few pages of the 12th Aharee Number of Viyafaari Miadhu (19th September 1968).",
+   "reserved": false
+  },
+  {
+   "family": "Haleem Blood",
+   "original": "A_Haleem Blood",
+   "style": "Bold",
+   "file": "download/HaleemBlood-Bold.ttf",
+   "web": "fonts/web/HaleemBlood-Bold.woff2",
+   "format": "TTF",
+   "kb": 28,
+   "fixes": [
+    "ޠ and ޡ were on each other's keys"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
    "family": "Haleem Bolhu",
    "original": "A_Haleem Bolhu",
    "style": "Bold",
@@ -376,6 +517,34 @@ window.THAANA = {
    "reserved": false
   },
   {
+   "family": "Haleem Boom",
+   "original": "A_Haleem Boom",
+   "style": "Bold",
+   "file": "download/HaleemBoom-Bold.ttf",
+   "web": "fonts/web/HaleemBoom-Bold.woff2",
+   "format": "TTF",
+   "kb": 43,
+   "fixes": [],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Haleem BT",
+   "original": "A_Haleem BT",
+   "style": "Regular",
+   "file": "download/HaleemBT-Regular.ttf",
+   "web": "fonts/web/HaleemBT-Regular.woff2",
+   "format": "TTF",
+   "kb": 29,
+   "fixes": [
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
    "family": "Haleem Faseyha",
    "original": "A_Haleem faseyha",
    "style": "Regular",
@@ -385,6 +554,21 @@ window.THAANA = {
    "kb": 75,
    "fixes": [
     "Outlines cleaned"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Haleem Hiyani",
+   "original": "A_Haleem Hiyani",
+   "style": "Regular",
+   "file": "download/HaleemHiyani-Regular.ttf",
+   "web": "fonts/web/HaleemHiyani-Regular.woff2",
+   "format": "TTF",
+   "kb": 50,
+   "fixes": [
+    "Has no full stop: it shows in another font"
    ],
    "maker": "",
    "notice": "",
@@ -519,6 +703,38 @@ window.THAANA = {
    "reserved": false
   },
   {
+   "family": "Hiyala",
+   "original": "HIYALA",
+   "style": "Light",
+   "file": "download/Hiyala-Light.ttf",
+   "web": "fonts/web/Hiyala-Light.woff2",
+   "format": "TTF",
+   "kb": 63,
+   "fixes": [
+    "ޘ, ޡ, ޞ and ޟ were on other keys",
+    "ﷲ and Bismillah moved off # and *"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Hiyala 1",
+   "original": "HIYALA1",
+   "style": "Light",
+   "file": "download/Hiyala1-Light.ttf",
+   "web": "fonts/web/Hiyala1-Light.woff2",
+   "format": "TTF",
+   "kb": 67,
+   "fixes": [
+    "ޘ, ޡ, ޞ and ޟ were on other keys",
+    "ﷲ and Bismillah moved off # and +"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
    "family": "Ilham",
    "original": "A_Ilham",
    "style": "Regular",
@@ -623,6 +839,54 @@ window.THAANA = {
    "reserved": false
   },
   {
+   "family": "Nasir",
+   "original": "NASIR3",
+   "style": "Light",
+   "file": "download/Nasir-Light.ttf",
+   "web": "fonts/web/Nasir-Light.woff2",
+   "format": "TTF",
+   "kb": 37,
+   "fixes": [
+    "ޘ, ޡ, ޞ and ޟ were on other keys",
+    "Bismillah moved off +"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Nasir 4",
+   "original": "NASIR4",
+   "style": "Light",
+   "file": "download/Nasir4-Light.ttf",
+   "web": "fonts/web/Nasir4-Light.woff2",
+   "format": "TTF",
+   "kb": 102,
+   "fixes": [
+    "ޘ, ޡ, ޞ and ޟ were on other keys",
+    "Bismillah moved off +"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Nasir 5",
+   "original": "NASIR5",
+   "style": "Light",
+   "file": "download/Nasir5-Light.ttf",
+   "web": "fonts/web/Nasir5-Light.woff2",
+   "format": "TTF",
+   "kb": 77,
+   "fixes": [
+    "ޘ, ޡ, ޞ and ޟ were on other keys",
+    "Bismillah moved off +"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
    "family": "Nasr",
    "original": "Nasr",
    "style": "Light",
@@ -633,6 +897,38 @@ window.THAANA = {
    "fixes": [
     "ޘ and ޟ were missing: built from the font's own letters and dots",
     "ﷲ moved off #"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Nayaa",
+   "original": "NAYAA",
+   "style": "Light",
+   "file": "download/Nayaa-Light.ttf",
+   "web": "fonts/web/Nayaa-Light.woff2",
+   "format": "TTF",
+   "kb": 38,
+   "fixes": [
+    "ޘ, ޡ, ޞ and ޟ were on other keys",
+    "Some punctuation was on the wrong keys",
+    "ﷲ and Bismillah moved off # and *"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Noos",
+   "original": "Noos",
+   "style": "Regular",
+   "file": "download/Noos-Regular.ttf",
+   "web": "fonts/web/Noos-Regular.woff2",
+   "format": "TTF",
+   "kb": 28,
+   "fixes": [
+    "Bismillah on ﷽"
    ],
    "maker": "",
    "notice": "",
@@ -719,6 +1015,37 @@ window.THAANA = {
    "reserved": false
   },
   {
+   "family": "Radafati",
+   "original": "RADAFATI",
+   "style": "Light",
+   "file": "download/Radafati-Light.ttf",
+   "web": "fonts/web/Radafati-Light.woff2",
+   "format": "TTF",
+   "kb": 36,
+   "fixes": [
+    "ޘ, ޡ, ޞ and ޟ were on other keys",
+    "ﷲ and Bismillah moved off # and *"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Randhoo",
+   "original": "PM_Randoo",
+   "style": "Bold",
+   "file": "download/Randhoo-Bold.ttf",
+   "web": "fonts/web/Randhoo-Bold.woff2",
+   "format": "TTF",
+   "kb": 18,
+   "fixes": [
+    "Drawn mirrored in the original: flipped back"
+   ],
+   "maker": "Dr Hassan Hameed, 1998",
+   "notice": "(c) 1998 Dr Hassan Hameed.",
+   "reserved": false
+  },
+  {
    "family": "Randhoo",
    "original": "A_Randhoo",
    "style": "Regular",
@@ -747,6 +1074,22 @@ window.THAANA = {
    ],
    "maker": "Re-edited by Mohamed, from Randhoo",
    "notice": "Re-edited by Mohamed",
+   "reserved": false
+  },
+  {
+   "family": "Reethi",
+   "original": "REETHI",
+   "style": "Light",
+   "file": "download/Reethi-Light.ttf",
+   "web": "fonts/web/Reethi-Light.woff2",
+   "format": "TTF",
+   "kb": 33,
+   "fixes": [
+    "ޘ, ޡ, ޞ and ޟ were on other keys",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
    "reserved": false
   },
   {
@@ -791,6 +1134,56 @@ window.THAANA = {
    "fixes": [],
    "maker": "",
    "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Thaana Slant",
+   "original": "Thaana - SLANT",
+   "style": "Regular",
+   "file": "download/ThaanaSlant-Regular.ttf",
+   "web": "fonts/web/ThaanaSlant-Regular.woff2",
+   "format": "TTF",
+   "kb": 29,
+   "fixes": [
+    "ޘ was missing: built from the font's own ތ and dots",
+    "The space had no width, so words ran together: fixed",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Thaana Small",
+   "original": "Thaana - SMALL",
+   "style": "Regular",
+   "file": "download/ThaanaSmall-Regular.ttf",
+   "web": "fonts/web/ThaanaSmall-Regular.woff2",
+   "format": "TTF",
+   "kb": 26,
+   "fixes": [
+    "ޘ was missing: built from the font's own ތ and dots",
+    "؟ and six other signs were too big: made to match",
+    "Bismillah on ﷽"
+   ],
+   "maker": "",
+   "notice": "",
+   "reserved": false
+  },
+  {
+   "family": "Thana",
+   "original": "Thana Bold",
+   "style": "Bold",
+   "file": "download/Thana-Bold.ttf",
+   "web": "fonts/web/Thana-Bold.woff2",
+   "format": "TTF",
+   "kb": 34,
+   "fixes": [
+    "ޝ was on the wrong key",
+    "Bismillah on ﷽"
+   ],
+   "maker": "dTECh, 1997",
+   "notice": "Thaana Fonts (c) dTECh 1997",
    "reserved": false
   },
   {

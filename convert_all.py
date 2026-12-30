@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Convert every legacy Thaana font in all_fonts/ef and all_fonts/et to a Unicode Thaana font.
+"""Convert every legacy Thaana font listed below (in all_fonts/) to a Unicode Thaana font.
 
     python3 convert_all.py [-o converted] [--only NAME ...]
 
-The per-font settings below record every fix and why it was made (see REPORT.md). Fonts in
-all_fonts/forbidden are never read. Needs fontTools, and skia-pathops for the fonts marked fix_outlines.
+The per-font settings below record every fix and why it was made (see REPORT.md). Needs fontTools, and skia-pathops for the fonts marked fix_outlines.
 
 Three kinds of per-font fix:
   maps          legacy key -> character, where the original font put a letter on the wrong key, or a
@@ -14,9 +13,14 @@ Three kinds of per-font fix:
   build         the original lacks a letter outright (its key holds a duplicate of another letter).
                 The letter is built from the font's own parts, a base letter plus the font's own dots,
                 placed as a model letter places them, and replaces the duplicate on that key.
+Smaller ones: drop (characters the font used for something else), mirror (drawn back to front),
+wide_fili, repair_cmap (a damaged character table), space (a space with no width), refit (signs left
+at another size and height than the rest of the font), style_flags.
 """
 import argparse
+import io
 import os
+import struct
 import sys
 import tempfile
 
@@ -101,7 +105,45 @@ NAMES = {
     "permission/Amufk2.ttf": ("Aammu FK", "Regular"),
     "permission/Randhoo.ttf": ("Randhoo", "Regular"),
     "permission/RVSRAND0.TTF": ("Randhoo 2", "Regular"),         # "RVS Randhoo", a re-edit of Randhoo
+    # from the "Fonts 2" folder (all_fonts/fonts2), 30 Dec 2026. Where it had several near-identical files of
+    # one design, the most complete one is used (the others are listed in REPORT.md, 2d)
+    "fonts2/AAFKATHI.TTF": ("Aammu F Kathi", "Regular"),         # "Aammu FalaKathi", named like its sisters above
+    "fonts2/a_hameed blood bold.TTF": ("Haleem Blood", "Bold"),
+    "fonts2/a_hameed boom.TTF": ("Haleem Boom", "Bold"),
+    "fonts2/a_hameed hiyani.TTF": ("Haleem Hiyani", "Regular"),
+    "fonts2/A_Haleem BTl.TTF": ("Haleem BT", "Regular"),
+    "fonts2/AISHA.TTF": ("Aisha", "Light"),                      # also called NASR, but Nasr above is another design
+    "fonts2/AKURU.TTF": ("Akuru 2", "Regular"),                  # "Akuru": not the design of Akuru (Bold) above
+    "fonts2/areenum.TTF": ("Areenum", "Light"),
+    "fonts2/atuakuru.TTF": ("Atuakuru", "Light"),
+    "fonts2/atuliyun.TTF": ("Atuliyun", "Light"),
+    "fonts2/funab.ttf": ("Funa", "Bold"),
+    "fonts2/HIYALA.TTF": ("Hiyala", "Light"),
+    "fonts2/HIYALA1.TTF": ("Hiyala 1", "Light"),
+    "fonts2/kathiali.TTF": ("Thaana Slant", "Regular"),          # "Thaana - SLANT": a slanted Thaana Bold
+    "fonts2/NASIR3.TTF": ("Nasir", "Light"),
+    "fonts2/NASIR4.TTF": ("Nasir 4", "Light"),
+    "fonts2/NASIR5.TTF": ("Nasir 5", "Light"),
+    "fonts2/NAYAA.TTF": ("Nayaa", "Light"),
+    "fonts2/NOOS.TTF": ("Noos", "Regular"),
+    "fonts2/pm_rb___.TTF": ("Randhoo", "Bold"),                  # "PM_Randoo Bold": the bold of Randhoo above
+    "fonts2/RADAFATI.TTF": ("Radafati", "Light"),
+    "fonts2/REETHI.TTF": ("Reethi", "Light"),
+    "fonts2/rev_arabithaana.TTF": ("Arabithaana", "Regular"),
+    "fonts2/thaana-s.TTF": ("Thaana Small", "Regular"),          # "Thaana - SMALL"
+    "fonts2/THAANAB.TTF": ("Thana", "Bold"),
 }
+
+
+def f2(file, **fixes):
+    """A font from "Fonts 2". Their bold/italic flags are often wrong (NASIR3, a light upright font, says bold in
+    one place and italic in another), and apps believe them, so the flags are set to match the style above."""
+    return dict(file="fonts2/" + file, style_flags=True, **fixes)
+
+
+# The Fontographer 3.5 fonts (Nasir, Hiyala, Aisha ...) share these habits, as Bodukuru and Nasr did:
+SWAP = ["B=079F", "M=079E"]                   # ޞ and ޟ on each other's keys
+SPARE_FILI = [k + "=none" for k in "$&*[]<>{}"]  # a second set of fili on signs: typing [ must not give a fili
 
 FONTS = [
     # ---- phonetic layout (all_fonts/ef) ---------------------------------------------------------
@@ -215,6 +257,79 @@ FONTS = [
     dict(file="extra/RVSCYP10.TTF", mirror=True, maps=["~=FDFD", "x=00D7"]),
     dict(file="extra/RVSCYP20.TTF", mirror=True, maps=["~=FDFD", "x=00D7"]),
     dict(file="extra/RVSMOHD0.TTF", mirror=True, maps=["~=FDFD", "x=00D7"]),
+    # ---- from the "Fonts 2" folder (all_fonts/fonts2), added 30 Dec 2026 ----------------------------
+    # Common fixes: ;=none where ; is drawn as a colon, '=none where ' is drawn as a double quote, &=none where &
+    # is a second % or +: left out, so another font draws the real sign. A picture found on two keys is used once.
+    f2("AAFKATHI.TTF", maps=["&=none"], drop=["0131"]),       # dotless i held a stray bar
+    f2("a_hameed blood bold.TTF",
+       maps=["Y=07A1", "Z=07A0"]),                             # ޠ and ޡ were on each other's keys
+    f2("a_hameed boom.TTF"),
+    f2("a_hameed hiyani.TTF", maps=[".=none"]),                # the full stop held a tiny credit mark
+    f2("A_Haleem BTl.TTF",
+       maps=["P=FDFD",                                         # Bismillah calligraphy -> ﷽
+             "*=none", "`=none"]),                             # both held a hyphen
+    f2("AISHA.TTF",
+       maps=SWAP + ["Z=0798", "x=07A1",                        # ޘ is on Z, ޡ on x
+                    "X=none", "F=none",                        # X holds a second ޟ, F a second sukun
+                    "#=FDF2", "*=FDFD", f"&={EMBLEM}", ";=none", "'=none"]),
+    f2("AKURU.TTF", repair_cmap=True, maps=["~=none"]),        # ~ held a stray sliver
+    f2("areenum.TTF",
+       maps=SWAP + ["F=none", "#=FDF2", f"&={EMBLEM}", ";=none", "'=none"],   # F holds a second ޡ
+       drop=["0153", "0161", "02DC", "203A", "2122"],          # spare Thaana letters on these
+       build=[dict(spare="X", letter="ޘ", base="t", dots_from="C", place=("same_font", "Z"))]),   # X held a plain ތ
+    f2("atuakuru.TTF",
+       maps=SWAP + ["Z=0798", "F=07A1", "X=none", "#=FDF2", f"&={EMBLEM}", "'=none"],             # X: a plain ތ
+       drop=["0153", "0161", "02DC", "203A", "2122"]),
+    f2("atuliyun.TTF",
+       maps=SWAP + ["Z=0798", "F=07A1", "X=none", "#=FDF2", f"&={EMBLEM}", "'=none"],
+       drop=["0153", "0161", "02DC", "2013-2014", "201D", "2022", "203A", "2122"]),
+    f2("funab.ttf",
+       maps=["&=00D7", "`=none"],                              # × was on &, a bullet on `
+       drop=["0080-00FF", "0152-0178", "2039-203A"]),          # a second set of letters, as in Uni
+    f2("HIYALA.TTF",
+       maps=SWAP + ["Z=0798", "F=07A1", "X=none", "#=FDF2", "*=FDFD", f"&={EMBLEM}", ";=none", "'=none"],
+       drop=["0153", "0161", "02DC", "2013-2014", "201D", "2022", "203A", "2122"]),
+    f2("HIYALA1.TTF",
+       maps=SWAP + SPARE_FILI + ["Z=0798", "x=07A1", "X=none", "#=FDF2", "+=FDFD", "^=none"]),   # X: no letter
+    f2("kathiali.TTF",
+       wide_fili=.11,                                          # room after ޫ and ޭ, as in Thaana Bold
+       space=410,                                              # the space had no width: words ran together
+       maps=["~=FDFD", "&=none", "^=none", "`=none", "\\=none"],
+       build=[dict(spare="X", letter="ޘ", base="t", dots_from="C", place=("same_font", "Z"))]),
+    f2("NASIR3.TTF",
+       maps=SWAP + SPARE_FILI + ["Z=0798", "x=07A1", "X=none", "#=none", "+=FDFD", ";=none", "\\=none"]),
+    f2("NASIR4.TTF",
+       maps=SWAP + SPARE_FILI + ["Z=0798", "x=07A1", "#=none", "+=FDFD", f":={EMBLEM}", "\\=none"]),
+    f2("NASIR5.TTF",
+       maps=SWAP + SPARE_FILI + ["Z=0798", "x=07A1", "#=none", "^=none", "+=FDFD",
+                                 f":={EMBLEM}", ";=003A"],     # the emblem is on : and the colon on ;
+       drop=["2030"]),
+    f2("NAYAA.TTF",
+       maps=SWAP + ["Z=0798", "x=07A1", "X=none", "F=none", "#=FDF2", "*=FDFD", f"&={EMBLEM}",
+                    "'=003A", ":=00BD", ";=00BC", "<=00BE", "==003C", ">=003D"],  # signs one key along: colon on ',
+       drop=["0161", "02C6", "02DC", "2014", "2020-2021", "203A", "2122"]),      # then 1/2 1/4 3/4 < =
+    f2("NOOS.TTF", maps=["P=FDFD", "x=00D7"]),
+    f2("pm_rb___.TTF", mirror=True,
+       maps=["&=00D7", "`=none"],
+       drop=["0152", "0160", "2013", "201A", "201E", "2020-2021", "2039"]),      # quotes and dashes on wrong signs
+    f2("RADAFATI.TTF",
+       maps=SWAP + ["Z=0798", "F=07A1", "X=none", "#=FDF2", "*=FDFD", f"&={EMBLEM}", ";=none", "'=none"],
+       drop=["0153", "0161", "02DC", "2013-2014", "201C-201D", "2022", "203A", "2122"]),
+    f2("REETHI.TTF",
+       maps=["X=079F", "M=079E", "Z=0798", "x=07A1", "B=FDFD",  # ޟ on X, ޞ on M; the Bismillah on B
+             "#=none", "*=none", "&=none", ";=none", "^=none", "\\=none"]),      # ^ held a second ާ
+    f2("rev_arabithaana.TTF", mirror=True,
+       maps=["Q=07A4", "q=FDF2",                               # ޤ and ﷲ were on each other's keys
+             "M=FDFD", f"P={EMBLEM}", "\x80=FDFA", "\xa5=FD41"],   # Bismillah, emblem, ﷺ, radi allahu anhu
+       drop=["00A1-00B6"]),                                    # other pictures with no character of their own
+    f2("thaana-s.TTF",                                         # Akko made smaller (65% wide, 60% high, 410 lower) ...
+       refit=('?:"<>_|', .65, .6, -410),                       # ... but these signs were missed: ؟ floated far above
+       maps=["~=FDFD", "&=none", "^=none", "`=none"],
+       build=[dict(spare="X", letter="ޘ", base="t", dots_from="C", place=("same_font", "Z"))]),   # as in Akko
+    f2("THAANAB.TTF",
+       maps=["C=none", "x=079D",                               # ޝ is on x; C holds a second ޗ
+             "&=00D7", f"`={EMBLEM}", "~=FDFD"],
+       drop=["0131"]),
 ]
 
 
@@ -367,6 +482,48 @@ def mirror_glyphs(font):
     head.xMax, head.yMax = max(b[2] for b in boxes), max(b[3] for b in boxes)
 
 
+def open_font(path, repair_cmap=False):
+    """Open a font. repair_cmap: the last subtable of its character table says it is longer than the table that
+    holds it (1824 bytes in 480), so nothing can read it. All its data is there; only the length is put right."""
+    if not repair_cmap:
+        return TTFont(path, recalcBBoxes=False)   # keep the other glyphs' stored bounds as they are
+    with open(path, "rb") as f:
+        data = bytearray(f.read())
+    for i in range(struct.unpack(">H", data[4:6])[0]):
+        tag, _, start, size = struct.unpack(">4sIII", data[12 + 16 * i:28 + 16 * i])
+        if tag == b"cmap":
+            count = struct.unpack(">H", data[start + 2:start + 4])[0]
+            offsets = [struct.unpack(">I", data[start + 8 + 8 * j:start + 12 + 8 * j])[0] for j in range(count)]
+            fmt, length = struct.unpack(">HH", data[start + max(offsets):start + max(offsets) + 4])
+            if fmt != 4 or max(offsets) + length <= size:
+                raise SystemExit(f"{path}: the character table is not damaged in the expected way")
+            data[start + max(offsets) + 2:start + max(offsets) + 4] = struct.pack(">H", size - max(offsets))
+    return TTFont(io.BytesIO(bytes(data)), recalcBBoxes=False)
+
+
+def refit_glyphs(font, keys, sx, sy, dy):
+    """Scale the glyphs on these keys and move them up by dy, widths included."""
+    keymap, gs, glyf, hm = tu.legacy_cmap(font), font.getGlyphSet(), font["glyf"], font["hmtx"]
+    fresh = {}
+    for name in {keymap[ord(k)] for k in keys}:
+        rec, pen = DecomposingRecordingPen(gs), TTGlyphPen(None)
+        gs[name].draw(rec)
+        rec.replay(TransformPen(pen, (sx, 0, 0, sy, 0, dy)))
+        fresh[name] = pen.glyph()
+    for name, g in fresh.items():
+        glyf[name] = g
+        g.recalcBounds(glyf)
+        hm[name] = (round(hm[name][0] * sx), g.xMin)
+
+
+def set_style_flags(font, style):
+    """Bold/italic flags and weight to match the style name (Light's own weight is set by the converter)."""
+    bold = style == "Bold"
+    font["head"].macStyle = 1 if bold else 0
+    font["OS/2"].fsSelection = 0x20 if bold else 0x40
+    font["OS/2"].usWeightClass = 700 if bold else 400
+
+
 # ---- run -------------------------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
@@ -379,8 +536,15 @@ def main():
             if args.only and not any(o.lower() in spec["file"].lower() for o in args.only):
                 continue
             src = os.path.join(SRC, spec["file"])
-            if spec.get("build") or spec.get("mirror"):
-                font = TTFont(src, recalcBBoxes=False)   # keep the other glyphs' stored bounds as they are
+            if any(spec.get(k) for k in ("build", "mirror", "repair_cmap", "space", "refit", "style_flags")):
+                font = open_font(src, spec.get("repair_cmap"))
+                if spec.get("style_flags"):
+                    set_style_flags(font, NAMES[spec["file"]][1])
+                if spec.get("space"):
+                    glyph = tu.legacy_cmap(font)[0x20]
+                    font["hmtx"][glyph] = (spec["space"], font["hmtx"][glyph][1])
+                if spec.get("refit"):
+                    refit_glyphs(font, *spec["refit"])
                 if spec.get("mirror"):
                     mirror_glyphs(font)
                 for b in spec.get("build", []):
